@@ -922,16 +922,8 @@
   }
 
   function cursorAndMagnet() {
+    // курсор обычный (по просьбе заказчицы 02.12), остаются только магнитные кнопки
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    html.classList.add('has-cur');
-    const cur = $('.cur');
-    const xTo = gsap.quickTo(cur, 'x', { duration: 0.16, ease: 'power3' });
-    const yTo = gsap.quickTo(cur, 'y', { duration: 0.16, ease: 'power3' });
-    addEventListener('pointermove', e => { xTo(e.clientX); yTo(e.clientY); if (cur.style.opacity !== '1') cur.style.opacity = '1'; }, { passive: true });
-    document.addEventListener('pointerover', e => cur.classList.toggle('is-link', !!e.target.closest('a, button')));
-    html.addEventListener('mouseleave', () => { cur.style.opacity = '0'; });
-    addEventListener('pointerdown', () => cur.classList.add('is-down'));
-    addEventListener('pointerup', () => cur.classList.remove('is-down'));
     $$('.mag').forEach(el => {
       const inner = el.firstElementChild;
       el.addEventListener('pointermove', e => {

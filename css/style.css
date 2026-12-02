@@ -425,3 +425,7 @@ html.intro .hdr > *,html.intro .h1,html.intro .hero-sub,html.intro .quick,html.i
   .inv-count{font-size:min(32vh,380px)}
   .inv{padding-top:calc(var(--hdr) + 54px)}
 }
+
+/* 02.12: убраны декоративные технические подписи и табло счёта (по просьбе заказчицы).
+   Скрыты стилями, а не удалены из разметки: скрипт анимации обращается к этим элементам. */
+.sec-tags,.hero-photo-cap,.serve-t,.fact-z,.first-net>.mono,.inv-frame-cap,.hud,.prod-i{display:none!important}
