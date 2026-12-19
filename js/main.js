@@ -219,6 +219,56 @@
   }
 
   /* =================================================================== */
+  /* Знак чемпионата «1» становится фотографией, фотография встаёт в подборку */
+  function CupScene(isPin) {
+    const film = $('.cup-film'), img = $('img', film), red = $('.cup-red', film), one = $('.cup-one'), cell = $('.cg-b');
+    const IW = 1616, IH = 1080, CX = 0.24, CY = 0.55, STEM = 0.206;
+    // контур цифры «1» (Oswald Bold), доли высоты
+    const P = [[.137, 1], [.137, .2037], [.1235, .2111], [.0889, .2259], [.0506, .242], [.0148, .2568], [0, .2642], [0, .1111], [.0136, .1037], [.063, .0778], [.1198, .0457], [.1691, .0123], [.1815, 0], [.3432, 0], [.3432, 1]];
+    const state = { on: 0, k: 0, s: 0, b: 0 };
+    const split = isPin ? null : SplitText.create('.cup-say > span', { type: 'words' });
+    let say;
+    if (isPin) say = $$('.cup-say > span').map(sp => { const i = document.createElement('i'); i.style.cssText = 'display:block;font-style:normal'; i.append(...sp.childNodes); sp.append(i); return i; });
+    else say = split.words;
+    let w = 1, h = 1, full = null, box = null, from = null;
+    const off = (el, root) => { let x = 0, y = 0, n = el; while (n && n !== root) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+    function layout() {
+      const sec = $('#afisha'), f = off(film, sec); w = film.offsetWidth; h = film.offsetHeight;
+      // на узких высоких экранах фото не режет людей по бокам: остаётся полосой во всю ширину
+      const fh = isPin ? Math.min(h, w / 1.42) : h; full = { x: 0, y: (h - fh) / 2, w, h: fh };
+      if (isPin) {
+        const o = off(one, sec), c = off(cell, sec), g = cell.parentElement; c.y -= g.offsetHeight / 2;
+        from = { x: o.x - f.x + o.h * CX, y: o.y - f.y + o.h * CY, h: o.h }; box = { x: c.x - f.x, y: c.y - f.y, w: c.w, h: c.h };
+      } else from = { x: w * 0.5, y: h * 0.53, h: h * 0.86 };
+      draw();
+    }
+    function draw() {
+      if (!full) return;
+      const { on, k, s, b } = state;
+      if (isPin) {
+        const r = s > 0 ? { x: lerp(full.x, box.x, s), y: lerp(full.y, box.y, s), w: lerp(full.w, box.w, s), h: lerp(full.h, box.h, s) } : full;
+        const base = full.w / IW, sc = Math.max(r.w / IW, r.h / IH) * (1 + 0.1 * (1 - k));
+        img.style.width = full.w + 'px';
+        img.style.transform = `translate3d(${(r.x + (r.w - IW * sc) / 2).toFixed(2)}px,${r.y.toFixed(2)}px,0) scale(${(sc / base).toFixed(4)})`;
+        if (k >= 1) film.style.clipPath = `inset(${r.y.toFixed(1)}px ${(w - r.x - r.w).toFixed(1)}px ${(h - r.y - r.h).toFixed(1)}px ${r.x.toFixed(1)}px)`;
+      } else if (k >= 1) film.style.clipPath = 'none';
+      if (k < 1) {
+        const big = (w * 1.12) / STEM, hh = from.h * Math.pow(big / from.h, k), x = lerp(from.x, full.x + full.w / 2, Math.min(1, k * 1.25)), y = lerp(from.y, full.y + full.h * 0.5, Math.min(1, k * 1.25)) + (1 - on) * h * 1.15 + b * 16;
+        const a = (1 - on) * -0.5, ca = Math.cos(a), sa = Math.sin(a), sy = 1 - 0.05 * b;
+        const y0 = full.y, y1 = full.y + full.h;
+        film.style.clipPath = `path('M${P.map(([u, v]) => { const px = (u - CX) * hh, py = (v - CY) * hh * sy; return `${(x + px * ca - py * sa).toFixed(1)} ${clamp(y + px * sa + py * ca, k > 0.5 ? y0 : -1e5, k > 0.5 ? y1 : 1e5).toFixed(1)}`; }).join('L')}Z')`;
+      }
+      red.style.opacity = (1 - clamp((k - 0.1) / 0.45, 0, 1)).toFixed(3);
+    }
+    const spring = (o, p, v) => gsap.timeline().to(o, { [p]: v, duration: 0.08, ease: 'power2.out', overwrite: 'auto', onUpdate: draw }).to(o, { [p]: 0, duration: 0.9, ease: 'elastic.out(1,.3)', onUpdate: draw });
+    return {
+      state, say, layout, draw, bump: () => spring(state, 'b', 1),
+      sayHit: () => gsap.timeline().to('.cup-say', { y: 9, duration: 0.08, ease: 'power2.out', overwrite: 'auto' }).to('.cup-say', { y: 0, duration: 0.9, ease: 'elastic.out(1,.3)' }),
+      destroy() { split && split.revert(); if (isPin) say.forEach(i => i.replaceWith(...i.childNodes)); film.style.clipPath = ''; img.style.cssText = ''; red.style.opacity = ''; }
+    };
+  }
+
+  /* =================================================================== */
   /* Розыгрыш: рамки разделов, точки ударов, перелёты, пунктир           */
   function Rally({ isPin, SD, heads, SG, ball, lenis }) {
     const secs = $$('.sec');
@@ -243,15 +293,27 @@
 
     /* ---------- сцены ---------- */
     const dch = SD.chars;
-    const cards = $$('#afisha .coach');
-    const champ = $('#afisha .champ');
+    const cup = CupScene(isPin);
+    cleanups.push(cup.destroy);
     if (isPin) {
-      // АФИША: закреплённая сцена
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#afisha', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2), pin: true, scrub: true, invalidateOnRefresh: true } });
-      tl.from(dch, { x: () => gsap.utils.random(-innerWidth * 0.32, innerWidth * 0.32), y: () => gsap.utils.random(-300, 260), rotation: () => gsap.utils.random(-140, 140), scale: () => gsap.utils.random(0.3, 1.8), opacity: 0, duration: 0.21, ease: 'power3.out', stagger: { each: 0.0032, from: 'random' } }, 0.02)
-        .from('.camp-text > *', { y: 60, opacity: 0, duration: 0.1, stagger: 0.025, ease: 'power2.out' }, 0.1)
-        .from(cards, { x: i => stackDX(cards[i]), y: i => [18, -12, 4][i], rotation: i => [-9, 6, -3][i], duration: 0.18, ease: 'power2.inOut', stagger: 0.03 }, 0.3)
-        .from(champ, { y: 140, rotation: -9, opacity: 0, duration: 0.12, ease: 'back.out(1.6)' }, 0.72)
+      // АФИША: закреплённая сцена. Даты и знак «1» → «1» разрастается в фото → фото уменьшается в подборку кадров
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: cup.draw, scrollTrigger: { trigger: '#afisha', start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.4), pin: true, scrub: true, invalidateOnRefresh: true } });
+      tl.from(dch, { x: () => gsap.utils.random(-innerWidth * 0.32, innerWidth * 0.32), y: () => gsap.utils.random(-300, 260), rotation: () => gsap.utils.random(-140, 140), scale: () => gsap.utils.random(0.3, 1.8), opacity: 0, duration: 0.12, ease: 'power3.out', stagger: { each: 0.005, from: 'random' } }, 0.01)
+        .from('.camp-text > *', { y: 60, opacity: 0, duration: 0.06, stagger: 0.015, ease: 'power2.out' }, 0.07)
+        .set('.cup-film', { visibility: 'visible' }, 0.001)
+        .to(cup.state, { on: 1, duration: 0.1, ease: 'power3.out' }, 0.02)
+        .to(cup.state, { k: 1, duration: 0.22, ease: 'sine.inOut' }, 0.25)
+        .to('#afisha .afisha-in', { autoAlpha: 0, duration: 0.05 }, 0.39)
+        .to('.cup-film', { '--shade': 1, duration: 0.1 }, 0.42)
+        .set('.cup-say', { visibility: 'visible' }, 0.44)
+        .from(cup.say, { yPercent: 120, duration: 0.08, stagger: 0.02, ease: 'power3.out' }, 0.44)
+        .to(cup.say, { yPercent: -120, duration: 0.06, stagger: 0.012, ease: 'power2.in' }, 0.63)
+        .to('.cup-film', { '--shade': 0, duration: 0.08 }, 0.64)
+        .to(cup.state, { s: 1, duration: 0.17, ease: 'power2.inOut' }, 0.66)
+        .set(['.cg-a', '.cg-c', '.cg-d', '.cg-e'], { visibility: 'visible' }, 0.68)
+        .from('.cg-a', { x: () => -innerWidth * 0.45, duration: 0.14, ease: 'power2.out' }, 0.69)
+        .from('.cg-e', { x: () => innerWidth * 0.45, duration: 0.14, ease: 'power2.out' }, 0.69)
+        .from(['.cg-c', '.cg-d'], { y: () => innerHeight * 0.6, duration: 0.13, stagger: 0.02, ease: 'power2.out' }, 0.71)
         .to({}, { duration: 0.001 }, 0.999);
       F('afisha').st = tl.scrollTrigger; F('afisha').pinned = true;
       tweens.push(tl);
@@ -271,12 +333,10 @@
       cleanups.push(() => pre.kill());
     } else {
       tweens.push(gsap.from(dch, { y: () => gsap.utils.random(-160, 60), x: () => gsap.utils.random(-60, 60), rotation: () => gsap.utils.random(-90, 90), opacity: 0, stagger: { each: 0.01, from: 'random' }, ease: 'power3.out', scrollTrigger: { trigger: '.camp-dates', start: 'top 92%', end: 'top 50%', scrub: true } }));
-      tweens.push(gsap.from(cards, { x: i => stackDX(cards[i]), y: i => [10, -8, 2][i], rotation: i => [-9, 6, -3][i], ease: 'power2.inOut', stagger: 0.06, scrollTrigger: { trigger: '.coaches', start: 'top 92%', end: 'top 55%', scrub: true } }));
+      tweens.push(gsap.timeline({ onUpdate: cup.draw, scrollTrigger: { trigger: '.cup-film', start: 'top 70%', end: 'top 20%', scrub: true } }).set(cup.state, { on: 1 }, 0).to(cup.state, { k: 1, duration: 1, ease: 'sine.inOut' }, 0));
+      tweens.push(gsap.from(cup.say, { yPercent: 60, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.cup-say', start: 'top 88%', toggleActions: 'play none none reverse' } }));
+      $$('.cg').forEach(el => tweens.push(gsap.from(el, { y: 60, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', toggleActions: 'play none none reverse' } })));
       tweens.push(gsap.from('.camp-text > *', { y: 40, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.camp-text', start: 'top 85%', toggleActions: 'play none none reverse' } }));
-    }
-    function stackDX(card) {
-      const grid = card.parentElement;
-      return grid.offsetWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
     }
     // простые рамки без закрепления
     frames.forEach(f => { if (!f.st) { f.st = ScrollTrigger.create({ trigger: f.sec, start: 'top top', end: 'bottom top' }); cleanups.push(() => f.st.kill()); } });
@@ -439,23 +499,31 @@
 
       // 2. афиша
       const af = h2('.afisha-head .h2');
-      const chD = dch.find(c => c.textContent === 'д') || dch[dch.length - 6];
+      const chD = dch.find(c => c.textContent === 'д') || dch[Math.floor(dch.length / 2)];
       if (isPin) {
-        wall(F1, 'R', VH * 0.4, { q: 0.05 }, { lift: 120 });
-        capTop(F1, chD, 0.5, { q: 0.27 }, { react: wave(dch), lift: 110 });
-        capTop(F1, dch[0], 0.6, { q: 0.37 }, { react: wave(dch), lift: 80 });
-        wall(F1, 'L', VH * 0.56, { q: 0.45 }, { lift: 120 });
-        cards.forEach((c, i) => top(F1, c, 0.5, { q: 0.54 + i * 0.08 }, { react: dip(c), lift: i < 2 ? 70 : 100 }));
-        wall(F1, 'R', VH * 0.62, { q: 0.8 }, { lift: 100 });
-        top(F1, champ, 0.55, { q: 0.9 }, { react: dip(champ) });
+        wall(F1, 'R', VH * 0.34, { q: 0.05 }, { lift: 110 });
+        top(F1, $('.cup-one'), 0.7, { q: 0.125 }, { react: cup.bump, lift: 70 });
+        capTop(F1, chD, 0.5, { q: 0.18 }, { react: wave(dch), lift: 110 });
+        capTop(F1, dch[0], 0.6, { q: 0.23 }, { react: wave(dch), lift: 80 });
+        wall(F1, 'L', VH * 0.6, { q: 0.28 }, { lift: 60 });
+        wall(F1, 'R', VH * 0.42, { q: 0.42 }, { lift: 150 });
+        const sy = loc($('.cup-say'), F1), sf = fs($('.cup-say'));
+        add({ f: F1, x: sy.x + sy.w * 0.82, y: sy.y + sf * 0.92 + sf * 0.06 - R, at: { q: 0.54 }, n: 'y', react: cup.sayHit, lift: 130 });
+        add({ f: F1, x: sy.x + sf * 0.8, y: sy.y + sf * 0.06 - R, at: { q: 0.61 }, n: 'y', react: cup.sayHit, lift: 120 });
+        wall(F1, 'L', VH * 0.4, { q: 0.69 }, { lift: 60 });
+        const gy = -$('.cup-grid').offsetHeight / 2;                 // подборка стоит по центру экрана через transform
+        top(F1, $('.cg-c'), 0.5, { q: 0.845 }, { react: dip($('.cg-c')), lift: 150 }, gy);
+        top(F1, $('.cg-d'), 0.55, { q: 0.91 }, { react: dip($('.cg-d')), lift: 120 }, gy);
+        wall(F1, 'R', VH * 0.5, { q: 0.97 }, { lift: 90 });
       } else {
         capTop(F1, af, 0.3, { a: 0.42 }, { react: wave(H(af).chars) });
-        const dr = loc($('.camp-dates'), F1);
+        const dr = loc($('.camp-dates'), F1), fl = loc($('.cup-film'), F1), sy = loc($('.cup-say'), F1);
         wall(F1, 'R', dr.y + dr.h * 0.5, { a: 0.6 });
         wall(F1, 'L', loc($('.camp-text .h3'), F1).y + 30, { a: 0.36 });
-        top(F1, cards[1], 0.5, { a: 0.56 }, { react: dip(cards[1]) });
-        wall(F1, 'R', loc(champ, F1).y - 40, { a: 0.36 });
-        top(F1, champ, 0.4, { a: 0.6 }, { react: dip(champ) });
+        add({ f: F1, x: fl.x + fl.w * 0.62, y: fl.y - R, at: { a: 0.46 }, n: 'y' });
+        wall(F1, 'R', sy.y + sy.h * 0.5, { a: 0.6 });
+        top(F1, $('.cg-a'), 0.5, { a: 0.5 }, { react: dip($('.cg-a')) });
+        top(F1, $('.cg-d'), 0.5, { a: 0.5 }, { react: dip($('.cg-d')) });
       }
 
       // 3. впервые на корте
@@ -562,6 +630,7 @@
       G = W <= 760 ? 12 : 32; R = W <= 760 ? 15 : 22; HDR = W <= 760 ? 60 : 76;
       ball.r = R; html.style.setProperty('--bd', R * 2 + 'px');
       maxS = ScrollTrigger.maxScroll(window);
+      cup.layout();
       frames.forEach(f => {
         f.w = f.el.offsetWidth; f.h = f.el.offsetHeight;
         f.dist = f.kind === 'h' ? Math.max(0, f.w - W) : 0;
