@@ -1,0 +1,20 @@
+/* Working scene and catalog in the approved left-canvas/right-menu composition. */
+@media(min-width:721px){#builder{grid-template-columns:minmax(0,1fr) 350px}.studio{grid-column:1;grid-row:1}.configuration{grid-column:2;grid-row:1;border-right:0;border-left:1px solid #ffffff20}}
+.configuration{background:#101e28;color:#ede8da}.configuration p,.configuration small,.configuration .module-label small{color:#adbdc8}.configuration button{color:#ede8da}.configuration .area-chip,.configuration .counter{background:#213543}.configuration button:hover{background:#304b60}.configuration .concepts button{background:transparent;border-color:#4a6070}.configuration .concepts button.active{background:#29435b;border-color:#a8bfcd;box-shadow:none}.configuration .concepts span{color:#b3c4cf}.configuration .module-row{border-color:#ffffff15}.configuration .module-icon{background:#243b49;color:#d8d4c6}.configuration .catalog-heading button{color:#cad8e2}.configuration .next-wrap{background:#101e28;box-shadow:none}.configuration .primary{background:#285c8b}.configuration .main-counter{border-color:#ffffff25}.stage,.studio{background:#dededc}.stage-hint{color:#405965}.room-asset{cursor:grab}.room-asset:active{cursor:grabbing}#plan .scene-label{display:none}
+.finish-controls{padding:20px 0;border-bottom:1px solid #ffffff25;display:grid;gap:12px}.finish-controls h2{font-size:14px}.finish-controls label{font-size:12px;color:#b7c8d3}.finish-controls select{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid #4c6170;border-radius:8px;background:#203644;color:#ede8da;font:inherit}.finish-controls .light-switch{display:flex;align-items:center;gap:7px}.finish-controls input{accent-color:#e1c890;width:18px;height:18px}.finish-controls button{background:#28475c;border:1px solid #587084;padding:10px;font-size:12px}
+.architectural-presets{padding:20px 0;border-bottom:1px solid #ffffff26;margin-bottom:20px}.architectural-presets h2{font:600 14px inherit;margin:0 0 12px}.architectural-presets>div{display:flex;gap:8px}.architectural-presets button{flex:1;border:1px solid #577283;background:#203946;color:#f1ebdd;min-height:42px;border-radius:22px;cursor:pointer}.architectural-presets button:hover{background:#35566b}.architectural-presets p{font-size:12px;line-height:1.6;color:#b0c0c8;margin:12px 0 0}.configuration select{min-height:42px;border-radius:8px;padding:8px}
+.finish-colors{display:grid;grid-template-columns:1fr 1fr;gap:16px}.finish-colors label{display:flex;align-items:center;justify-content:space-between}.finish-colors input[type=color]{border:1px solid #5b7282;padding:3px;width:48px;height:36px;border-radius:6px;background:transparent;cursor:pointer}
+.stage{background:#eeeeec}#object-color{min-height:42px;width:100%;padding:5px;border:1px solid #b8c5be;border-radius:7px}.architectural-presets h2{font-size:14px;font-weight:600}.finish-controls h2{margin:0}
+#selection-label{display:none!important}
+.automatic-layout{margin:18px 0;color:#c6d4db;font-size:13px}.automatic-layout summary{cursor:pointer;padding:10px 0}.automatic-layout .concepts{margin:10px 0 0}
+/* Native WebKit selects otherwise stay at their compact intrinsic height. */
+.finish-controls select{appearance:none;-webkit-appearance:none;min-height:44px;font-size:16px;padding:10px 34px 10px 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23ede8da' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+@media(max-width:720px){
+ header a{display:inline-flex;align-items:center;min-height:44px}
+ header nav button,#more-types,#show-issues{min-height:44px}
+ .finish-controls .light-switch{min-height:44px;font-size:14px}
+ .finish-colors input[type=color]{min-height:44px}
+ input:not([type=checkbox]):not([type=color]),select{font-size:16px}
+ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
+ .dialog-head button{min-width:44px;min-height:44px}
+}

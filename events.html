@@ -1,128 +1,142 @@
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Первый чемпионат Дагестана по паделу · Афиша POUND4PADEL</title>
 <meta name="description" content="Как прошёл первый чемпионат Дагестана по паделу 5-6 декабря 2026 в POUND4PADEL: показательный матч, игры, награждение и все фото.">
-<meta name="theme-color" content="#1F43D6">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/logo-blue.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/oswald-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/events.css">
-<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="events.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="ev">
+<body class="ev" id="top">
 <a class="skip" href="#main">К содержанию</a>
 
-<!-- 0. ШАПКА -->
+<!-- ============ ШАПКА ============ -->
 <header class="hdr" id="hdr">
-  <nav class="hdr-nav hdr-l" aria-label="Клуб">
-    <a href="https://pound-4-padel.ru/club.html">Наши филиалы</a>
-    <a href="https://pound-4-padel.ru/women.html">Женский день</a>
-    <a href="https://pound-4-padel.ru/equipment.html">P4P SHOP</a>
+  <a class="hdr-logo" href="./" aria-label="POUND4PADEL, на главную">
+    <img src="assets/img/logo-blue.svg" alt="POUND4PADEL" width="1180" height="410">
+  </a>
+  <nav class="hdr-nav" id="nav" aria-label="Основное меню">
+    <ul>
+      <li><a href="./#first-game">Первый раз</a></li>
+      <li><a href="./#courts">Корты и цены</a></li>
+      <li><a href="./#formats">Тренировки</a></li>
+      <li><a href="./#club">О клубе</a></li>
+      <li><a href="./#contacts">Как добраться</a></li>
+      <li class="nav-more" aria-hidden="true"><div class="nav-sep"></div></li>
+      <li class="nav-more"><a href="women.html">Женская пятница</a></li>
+      <li class="nav-more"><a href="events.html" aria-current="page">Афиша и события</a></li>
+      <li class="nav-more"><a href="equipment.html">P4P Shop</a></li>
+      <li class="nav-more"><a href="investors.html">Инвесторам</a></li>
+      <li class="nav-more" aria-hidden="true"><div class="nav-sep"></div></li>
+      <li class="nav-more nav-sub"><a href="tel:+79628988884">Позвонить: +7 962 898-88-84</a></li>
+    </ul>
   </nav>
-  <a class="hdr-logo" href="./" aria-label="POUND4PADEL, главная"><img src="assets/img/logo.svg" alt="POUND4PADEL" width="1180" height="410"></a>
-  <div class="hdr-r">
-    <nav class="hdr-nav" aria-label="Разделы">
-      <a href="events.html" aria-current="page">Афиша</a>
-      <a href="https://pound-4-padel.ru/investors.html">Инвесторам</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <span class="hdr-city">Махачкала</span>
-    <a class="btn btn-lime btn-sm mag" href="https://app.pound4padel.pro/"><span>Забронировать</span></a>
-    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="mmenu">Меню</button>
+  <div class="hdr-actions">
+    <a class="pill pill--lime hdr-book" href="https://app.pound4padel.pro/free"><span>Выбрать время</span><i class="arr" aria-hidden="true">↗</i></a>
+    <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-t">Меню</span><i class="menu-ic" aria-hidden="true"></i><span class="sr">Открыть меню</span></button>
   </div>
 </header>
 
-<div class="mmenu" id="mmenu" hidden>
-  <nav class="mmenu-nav" aria-label="Меню">
-    <a href="https://pound-4-padel.ru/club.html">Наши филиалы</a>
-    <a href="https://pound-4-padel.ru/women.html">Женский день</a>
-    <a href="https://pound-4-padel.ru/equipment.html">P4P SHOP</a>
-    <a href="events.html" aria-current="page">Афиша</a>
-    <a href="https://pound-4-padel.ru/investors.html">Инвесторам</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
-  <a class="btn btn-lime" href="https://app.pound4padel.pro/"><span>Забронировать</span></a>
-  <p class="mmenu-city">Махачкала</p>
-</div>
-
 <main id="main">
 
-<!-- 1. ЧЕМПИОНАТ: первый экран -->
-<section class="sec e-hero" id="championship">
-  <div class="e-hero-text">
-    <p class="e-page">Афиша клуба.</p>
-    <h1 class="e-h1"><span>Первый чемпионат</span> <span>Дагестана</span> <span>по паделу</span></h1>
-    <p class="e-dates"><time datetime="2026-12-05">5</time>-<time datetime="2026-12-06">6 декабря</time></p>
-    <p class="lead">Два дня игр в POUND4PADEL, показательный матч и награждение победителей.</p>
-    <div class="btns"><a class="btn btn-lime" href="#gallery"><span>Все фото</span></a><a class="btn btn-line" href="#camp"><span>Падел-кемп</span></a></div>
-  </div>
-  <div class="e-hero-ph"><video muted playsinline loop autoplay preload="auto" poster="assets/video/cup-players-poster.jpg" width="1080" height="1350" aria-label="Игроки показательного матча в центре корта, двое в белых папахах"><source src="assets/video/cup-players.mp4" type="video/mp4"></video></div>
-</section>
-
-<!-- 2. ПОКАЗАТЕЛЬНЫЙ МАТЧ -->
-<section class="sec run" id="show" aria-labelledby="show-h">
-  <div class="run-track">
-    <div class="run-head">
-      <h2 class="h2 h2-xl" id="show-h"><span>Показательный</span> <span class="lime">матч.</span></h2>
-      <p class="lead">Ислам Махачев, Мигель Ламперти и Даниэль Гамарра на корте POUND4PADEL. Гости вышли к зрителям в папахах.</p>
+<!-- ============ 1. ЧЕМПИОНАТ ============ -->
+<section class="ev-hero" id="championship" aria-labelledby="ev-title">
+  <div class="ev-card">
+    <p class="ev-page">Афиша клуба.</p>
+    <div class="ev-card__main">
+      <h1 class="ev-h1" id="ev-title"><span>Первый чемпионат</span> <span>Дагестана</span> <span>по паделу</span></h1>
+      <p class="stamp stamp--lime ev-dates"><time datetime="2026-12-05">5</time>-<time datetime="2026-12-06">6 декабря</time></p>
+      <p class="lead ev-lead">Два дня игр в POUND4PADEL, показательный матч и награждение победителей.</p>
+      <div class="btns">
+        <a class="pill pill--lime" href="#gallery"><span>Все фото</span><i class="arr" aria-hidden="true">→</i></a>
+        <a class="pill pill--ghost" href="#camp"><span>Падел-кемп</span><i class="arr" aria-hidden="true">→</i></a>
+      </div>
     </div>
-    <button type="button" class="ph r-l" style="--r:1.496" data-full="entrance" aria-label="Открыть фото: Выход игроков показательного матча под световой аркой"><img src="assets/img/cup/entrance.webp" srcset="assets/img/cup/entrance-s.webp 860w, assets/img/cup/entrance.webp 1616w" sizes="(max-width:760px) 78vw, 60vw" width="1616" height="1080" alt="Выход игроков показательного матча под световой аркой" loading="lazy"></button>
-    <button type="button" class="ph r-p r-dn" style="--r:0.668" data-full="islam-up" aria-label="Открыть фото: Ислам Махачев поднимает ракетку"><img src="assets/img/cup/islam-up.webp" srcset="assets/img/cup/islam-up-s.webp 640w, assets/img/cup/islam-up.webp 1080w" sizes="(max-width:760px) 78vw, 60vw" width="1080" height="1616" alt="Ислам Махачев поднимает ракетку" loading="lazy"></button>
-    <button type="button" class="ph r-p" style="--r:0.668" data-full="lamperti" aria-label="Открыть фото: Мигель Ламперти в игре"><img src="assets/img/cup/lamperti.webp" srcset="assets/img/cup/lamperti-s.webp 640w, assets/img/cup/lamperti.webp 1080w" sizes="(max-width:760px) 78vw, 60vw" width="1080" height="1616" alt="Мигель Ламперти в игре" loading="lazy"></button>
-    <button type="button" class="ph r-m r-dn" style="--r:1.500" data-full="serve-gamarra" aria-label="Открыть фото: Даниэль Гамарра тянется к мячу"><img src="assets/img/cup/serve-gamarra.webp" srcset="assets/img/cup/serve-gamarra-s.webp 860w, assets/img/cup/serve-gamarra.webp 1616w" sizes="(max-width:760px) 78vw, 60vw" width="1616" height="1077" alt="Даниэль Гамарра тянется к мячу" loading="lazy"></button>
-    <button type="button" class="ph r-p" style="--r:0.668" data-full="high-five" aria-label="Открыть фото: Ислам Махачев и Мигель Ламперти отбивают пять"><img src="assets/img/cup/high-five.webp" srcset="assets/img/cup/high-five-s.webp 640w, assets/img/cup/high-five.webp 1080w" sizes="(max-width:760px) 78vw, 60vw" width="1080" height="1616" alt="Ислам Махачев и Мигель Ламперти отбивают пять" loading="lazy"></button>
-    <button type="button" class="ph r-m r-dn" style="--r:1.496" data-full="above-1" aria-label="Открыть фото: Ислам Махачев готовится к удару, вид сверху"><img src="assets/img/cup/above-1.webp" srcset="assets/img/cup/above-1-s.webp 860w, assets/img/cup/above-1.webp 1616w" sizes="(max-width:760px) 78vw, 60vw" width="1616" height="1080" alt="Ислам Махачев готовится к удару, вид сверху" loading="lazy"></button>
-    <button type="button" class="ph r-p" style="--r:0.773" data-full="gamarra" aria-label="Открыть фото: Даниэль Гамарра в игре"><img src="assets/img/cup/gamarra.webp" srcset="assets/img/cup/gamarra-s.webp 640w, assets/img/cup/gamarra.webp 1200w" sizes="(max-width:760px) 78vw, 60vw" width="1200" height="1553" alt="Даниэль Гамарра в игре" loading="lazy"></button>
-    <button type="button" class="ph r-p r-dn" style="--r:0.668" data-full="lamperti-up" aria-label="Открыть фото: Мигель Ламперти и Даниэль Гамарра приветствуют зрителей"><img src="assets/img/cup/lamperti-up.webp" srcset="assets/img/cup/lamperti-up-s.webp 640w, assets/img/cup/lamperti-up.webp 1080w" sizes="(max-width:760px) 78vw, 60vw" width="1080" height="1616" alt="Мигель Ламперти и Даниэль Гамарра приветствуют зрителей" loading="lazy"></button>
-    <button type="button" class="ph r-l" style="--r:1.496" data-full="hug" aria-label="Открыть фото: Ислам Махачев и Мигель Ламперти обнимаются, вид сверху"><img src="assets/img/cup/hug.webp" srcset="assets/img/cup/hug-s.webp 860w, assets/img/cup/hug.webp 1616w" sizes="(max-width:760px) 78vw, 60vw" width="1616" height="1080" alt="Ислам Махачев и Мигель Ламперти обнимаются, вид сверху" loading="lazy"></button>
   </div>
-  <div class="run-floor" aria-hidden="true"><div class="roll"><div class="ball-sq"><div class="ball-seam"></div></div></div></div>
+  <figure class="window ev-hero__video">
+    <video muted playsinline loop preload="auto" poster="assets/video/cup-players-poster.jpg" width="1080" height="1350" aria-label="Игроки показательного матча в центре корта, двое в белых папахах"><source src="assets/video/cup-players.mp4" type="video/mp4"></video>
+  </figure>
 </section>
 
-<!-- 3. ИГРЫ -->
-<section class="sec games" aria-labelledby="games-h">
-  <div class="games-top">
-    <h2 class="h2 h2-xl" id="games-h"><span>Розыгрыши.</span> <span class="lime">Напряжение.</span></h2>
-    <button type="button" class="ph wipe" data-full="finalists" aria-label="Открыть фото: Участники чемпионата выходят на корт"><img src="assets/img/cup/finalists.webp" srcset="assets/img/cup/finalists-s.webp 860w, assets/img/cup/finalists.webp 1616w" sizes="(max-width:760px) 92vw, 60vw" width="1616" height="1080" alt="Участники чемпионата выходят на корт" loading="lazy"></button>
+<!-- ============ 2. ПОКАЗАТЕЛЬНЫЙ МАТЧ ============ -->
+<section class="sec ev-show" id="show" aria-labelledby="show-h">
+  <div class="sec-head sec-head--ev" data-reveal>
+    <h2 class="h2" id="show-h"><span class="h2-line">Показательный</span> <span class="h2-line h2-line--blue">матч.</span></h2>
+    <p class="sec-lead">Ислам Махачев, Мигель Ламперти и Даниэль Гамарра на корте POUND4PADEL. Гости вышли к зрителям в папахах.</p>
   </div>
-  <div class="games-row">
-    <button type="button" class="ph wipe" data-full="ready" aria-label="Открыть фото: Пара ждёт подачу"><img src="assets/img/cup/ready.webp" srcset="assets/img/cup/ready-s.webp 640w, assets/img/cup/ready.webp 1200w" sizes="(max-width:760px) 92vw, 32vw" width="1200" height="1553" alt="Пара ждёт подачу" loading="lazy"></button>
-    <button type="button" class="ph wipe" data-full="defence" aria-label="Открыть фото: Участник чемпионата в игре"><img src="assets/img/cup/defence.webp" srcset="assets/img/cup/defence-s.webp 640w, assets/img/cup/defence.webp 1200w" sizes="(max-width:760px) 92vw, 32vw" width="1200" height="1553" alt="Участник чемпионата в игре" loading="lazy"></button>
-    <button type="button" class="ph wipe" data-full="handshake" aria-label="Открыть фото: Игроки после матча у сетки"><img src="assets/img/cup/handshake.webp" srcset="assets/img/cup/handshake-s.webp 640w, assets/img/cup/handshake.webp 1200w" sizes="(max-width:760px) 92vw, 32vw" width="1200" height="1553" alt="Игроки после матча у сетки" loading="lazy"></button>
+  <div class="rows rows--show">
+    <div class="row" data-reveal>
+      <button type="button" class="ph ph--l" style="--r:1.496" data-full="entrance" aria-label="Открыть фото: Выход игроков показательного матча под световой аркой"><img src="assets/img/cup/entrance.webp" srcset="assets/img/cup/entrance-s.webp 860w, assets/img/cup/entrance.webp 1616w" sizes="(max-width:760px) 90vw, 50vw" width="1616" height="1080" alt="Выход игроков показательного матча под световой аркой" loading="lazy"></button>
+      <button type="button" class="ph ph--p" style="--r:0.668" data-full="islam-up" aria-label="Открыть фото: Ислам Махачев поднимает ракетку"><img src="assets/img/cup/islam-up.webp" srcset="assets/img/cup/islam-up-s.webp 640w, assets/img/cup/islam-up.webp 1080w" sizes="(max-width:760px) 66vw, 24vw" width="1080" height="1616" alt="Ислам Махачев поднимает ракетку" loading="lazy"></button>
+      <button type="button" class="ph ph--p" style="--r:0.668" data-full="lamperti" aria-label="Открыть фото: Мигель Ламперти в игре"><img src="assets/img/cup/lamperti.webp" srcset="assets/img/cup/lamperti-s.webp 640w, assets/img/cup/lamperti.webp 1080w" sizes="(max-width:760px) 66vw, 24vw" width="1080" height="1616" alt="Мигель Ламперти в игре" loading="lazy"></button>
+    </div>
+    <div class="row" data-reveal>
+      <button type="button" class="ph ph--l" style="--r:1.500" data-full="serve-gamarra" aria-label="Открыть фото: Даниэль Гамарра тянется к мячу"><img src="assets/img/cup/serve-gamarra.webp" srcset="assets/img/cup/serve-gamarra-s.webp 860w, assets/img/cup/serve-gamarra.webp 1616w" sizes="(max-width:760px) 90vw, 50vw" width="1616" height="1077" alt="Даниэль Гамарра тянется к мячу" loading="lazy"></button>
+      <button type="button" class="ph ph--p ph--solo" style="--r:0.668" data-full="high-five" aria-label="Открыть фото: Ислам Махачев и Мигель Ламперти отбивают пять"><img src="assets/img/cup/high-five.webp" srcset="assets/img/cup/high-five-s.webp 640w, assets/img/cup/high-five.webp 1080w" sizes="(max-width:760px) 66vw, 24vw" width="1080" height="1616" alt="Ислам Махачев и Мигель Ламперти отбивают пять" loading="lazy"></button>
+      <button type="button" class="ph ph--l" style="--r:1.496" data-full="above-1" aria-label="Открыть фото: Ислам Махачев готовится к удару, вид сверху"><img src="assets/img/cup/above-1.webp" srcset="assets/img/cup/above-1-s.webp 860w, assets/img/cup/above-1.webp 1616w" sizes="(max-width:760px) 90vw, 50vw" width="1616" height="1080" alt="Ислам Махачев готовится к удару, вид сверху" loading="lazy"></button>
+    </div>
+    <div class="row" data-reveal>
+      <button type="button" class="ph ph--p" style="--r:0.773" data-full="gamarra" aria-label="Открыть фото: Даниэль Гамарра в игре"><img src="assets/img/cup/gamarra.webp" srcset="assets/img/cup/gamarra-s.webp 640w, assets/img/cup/gamarra.webp 1200w" sizes="(max-width:760px) 66vw, 24vw" width="1200" height="1553" alt="Даниэль Гамарра в игре" loading="lazy"></button>
+      <button type="button" class="ph ph--p" style="--r:0.668" data-full="lamperti-up" aria-label="Открыть фото: Мигель Ламперти и Даниэль Гамарра приветствуют зрителей"><img src="assets/img/cup/lamperti-up.webp" srcset="assets/img/cup/lamperti-up-s.webp 640w, assets/img/cup/lamperti-up.webp 1080w" sizes="(max-width:760px) 66vw, 24vw" width="1080" height="1616" alt="Мигель Ламперти и Даниэль Гамарра приветствуют зрителей" loading="lazy"></button>
+      <button type="button" class="ph ph--l" style="--r:1.496" data-full="hug" aria-label="Открыть фото: Ислам Махачев и Мигель Ламперти обнимаются, вид сверху"><img src="assets/img/cup/hug.webp" srcset="assets/img/cup/hug-s.webp 860w, assets/img/cup/hug.webp 1616w" sizes="(max-width:760px) 90vw, 50vw" width="1616" height="1080" alt="Ислам Махачев и Мигель Ламперти обнимаются, вид сверху" loading="lazy"></button>
+    </div>
   </div>
 </section>
 
-<!-- 4. ЗРИТЕЛИ -->
-<section class="sec hall" aria-labelledby="hall-h">
-  <div class="hall-v"><video muted playsinline loop preload="none" poster="assets/video/cup-hall-poster.jpg" width="1600" height="900" aria-label="Облёт зала: корт и зрители"><source src="assets/video/cup-hall.mp4" type="video/mp4"></video></div>
-  <h2 class="h2 h2-xl hall-h" id="hall-h">Люди у&nbsp;корта.</h2>
+<!-- ============ 3. ИГРЫ ============ -->
+<section class="sec ev-games" aria-labelledby="games-h">
+  <div class="games-top" data-reveal>
+    <h2 class="h2" id="games-h"><span class="h2-line">Розыгрыши.</span> <span class="h2-line h2-line--blue">Напряжение.</span></h2>
+    <button type="button" class="ph games-big" data-full="finalists" aria-label="Открыть фото: Участники чемпионата выходят на корт"><img src="assets/img/cup/finalists.webp" srcset="assets/img/cup/finalists-s.webp 860w, assets/img/cup/finalists.webp 1616w" sizes="(max-width:1100px) 94vw, 56vw" width="1616" height="1080" alt="Участники чемпионата выходят на корт" loading="lazy"></button>
+  </div>
+  <div class="row row--eq" data-reveal>
+      <button type="button" class="ph ph--p" style="--r:0.773" data-full="ready" aria-label="Открыть фото: Пара ждёт подачу"><img src="assets/img/cup/ready.webp" srcset="assets/img/cup/ready-s.webp 640w, assets/img/cup/ready.webp 1200w" sizes="(max-width:760px) 92vw, 32vw" width="1200" height="1553" alt="Пара ждёт подачу" loading="lazy"></button>
+      <button type="button" class="ph ph--p" style="--r:0.773" data-full="defence" aria-label="Открыть фото: Участник чемпионата в игре"><img src="assets/img/cup/defence.webp" srcset="assets/img/cup/defence-s.webp 640w, assets/img/cup/defence.webp 1200w" sizes="(max-width:760px) 92vw, 32vw" width="1200" height="1553" alt="Участник чемпионата в игре" loading="lazy"></button>
+      <button type="button" class="ph ph--p" style="--r:0.773" data-full="handshake" aria-label="Открыть фото: Игроки после матча у сетки"><img src="assets/img/cup/handshake.webp" srcset="assets/img/cup/handshake-s.webp 640w, assets/img/cup/handshake.webp 1200w" sizes="(max-width:760px) 92vw, 32vw" width="1200" height="1553" alt="Игроки после матча у сетки" loading="lazy"></button>
+  </div>
 </section>
 
-<!-- 5. НАГРАЖДЕНИЕ -->
-<section class="sec award" aria-labelledby="award-h">
-  <h2 class="h2 h2-xl" id="award-h">Награждение.</h2>
-  <div class="award-grid">
-    <button type="button" class="ph award-ph" data-full="award" aria-label="Открыть фото: Награждение победителей чемпионата"><img src="assets/img/cup/award.webp" srcset="assets/img/cup/award-s.webp 860w, assets/img/cup/award.webp 1616w" sizes="(max-width:760px) 92vw, 56vw" width="1616" height="1080" alt="Награждение победителей чемпионата" loading="lazy"></button>
+<!-- ============ 4. ЗРИТЕЛИ ============ -->
+<section class="sec ev-hall" aria-labelledby="hall-h">
+  <div class="window hall-win" data-reveal>
+    <video muted playsinline loop preload="none" poster="assets/video/cup-hall-poster.jpg" width="1600" height="900" aria-label="Облёт зала: корт и зрители"><source src="assets/video/cup-hall.mp4" type="video/mp4"></video>
+    <h2 class="h2 hall-h" id="hall-h">Люди у&nbsp;корта.</h2>
+  </div>
+</section>
+
+<!-- ============ 5. НАГРАЖДЕНИЕ ============ -->
+<section class="sec ev-award" aria-labelledby="award-h">
+  <div class="sec-head sec-head--ev" data-reveal>
+    <h2 class="h2" id="award-h">Награждение.</h2>
+  </div>
+  <div class="award-top" data-reveal>
+    <button type="button" class="ph award-big" data-full="award" aria-label="Открыть фото: Награждение победителей чемпионата"><img src="assets/img/cup/award.webp" srcset="assets/img/cup/award-s.webp 860w, assets/img/cup/award.webp 1616w" sizes="(max-width:1100px) 94vw, 56vw" width="1616" height="1080" alt="Награждение победителей чемпионата" loading="lazy"></button>
     <ol class="prizes">
-      <li><span class="pr-n">1 место</span><b class="pr-v">300 000 ₽</b></li><li><span class="pr-n">2 место</span><b class="pr-v">200 000 ₽</b></li><li><span class="pr-n">3 место</span><b class="pr-v">100 000 ₽</b></li>
+      <li><span class="pr-n">1 место</span><b class="pr-v">300 000 ₽</b></li>
+      <li><span class="pr-n">2 место</span><b class="pr-v">200 000 ₽</b></li>
+      <li><span class="pr-n">3 место</span><b class="pr-v">100 000 ₽</b></li>
     </ol>
   </div>
-  <div class="award-row">
-    <button type="button" class="ph " data-full="trophies" aria-label="Открыть фото: Призы чемпионата"><img src="assets/img/cup/trophies.webp" srcset="assets/img/cup/trophies-s.webp 860w, assets/img/cup/trophies.webp 1616w" sizes="(max-width:760px) 92vw, 40vw" width="1616" height="1077" alt="Призы чемпионата" loading="lazy"></button>
-    <button type="button" class="ph " data-full="trophy" aria-label="Открыть фото: Призы за второе и третье место"><img src="assets/img/cup/trophy.webp" srcset="assets/img/cup/trophy-s.webp 640w, assets/img/cup/trophy.webp 1080w" sizes="(max-width:760px) 45vw, 20vw" width="1080" height="1616" alt="Призы за второе и третье место" loading="lazy"></button>
-    <button type="button" class="ph " data-full="medal" aria-label="Открыть фото: Медаль чемпионата"><img src="assets/img/cup/medal.webp" srcset="assets/img/cup/medal-s.webp 860w, assets/img/cup/medal.webp 1616w" sizes="(max-width:760px) 92vw, 40vw" width="1616" height="1080" alt="Медаль чемпионата" loading="lazy"></button>
+  <div class="row" data-reveal>
+      <button type="button" class="ph ph--l" style="--r:1.500" data-full="trophies" aria-label="Открыть фото: Призы чемпионата"><img src="assets/img/cup/trophies.webp" srcset="assets/img/cup/trophies-s.webp 860w, assets/img/cup/trophies.webp 1616w" sizes="(max-width:760px) 92vw, 40vw" width="1616" height="1077" alt="Призы чемпионата" loading="lazy"></button>
+      <button type="button" class="ph ph--p" style="--r:0.668" data-full="trophy" aria-label="Открыть фото: Призы за второе и третье место"><img src="assets/img/cup/trophy.webp" srcset="assets/img/cup/trophy-s.webp 640w, assets/img/cup/trophy.webp 1080w" sizes="(max-width:760px) 45vw, 20vw" width="1080" height="1616" alt="Призы за второе и третье место" loading="lazy"></button>
+      <button type="button" class="ph ph--l" style="--r:1.496" data-full="medal" aria-label="Открыть фото: Медаль чемпионата"><img src="assets/img/cup/medal.webp" srcset="assets/img/cup/medal-s.webp 860w, assets/img/cup/medal.webp 1616w" sizes="(max-width:760px) 92vw, 40vw" width="1616" height="1080" alt="Медаль чемпионата" loading="lazy"></button>
   </div>
 </section>
 
-<!-- 6. ВСЕ ФОТО -->
-<section class="sec gal" id="gallery" aria-labelledby="gal-h">
-  <h2 class="h2 h2-xl" id="gal-h">Все фото.</h2>
-  <div class="gal-in">
+<!-- ============ 6. ВСЕ ФОТО ============ -->
+<section class="sec ev-gal" id="gallery" aria-labelledby="gal-h">
+  <div class="sec-head sec-head--ev">
+    <h2 class="h2" id="gal-h">Все фото.</h2>
+  </div>
+  <div class="gal">
     <button type="button" class="ph g" style="--r:1.496" data-full="four" aria-label="Открыть фото: Участники показательного матча у сетки"><img src="assets/img/cup/four-s.webp" width="860" height="575" alt="Участники показательного матча у сетки" loading="lazy"></button>
     <button type="button" class="ph g" style="--r:0.773" data-full="papakha" aria-label="Открыть фото: Даниэль Гамарра в папахе приветствует зрителей"><img src="assets/img/cup/papakha-s.webp" width="640" height="828" alt="Даниэль Гамарра в папахе приветствует зрителей" loading="lazy"></button>
     <button type="button" class="ph g" style="--r:1.496" data-full="entrance" aria-label="Открыть фото: Выход игроков показательного матча под световой аркой"><img src="assets/img/cup/entrance-s.webp" width="860" height="575" alt="Выход игроков показательного матча под световой аркой" loading="lazy"></button>
@@ -166,72 +180,91 @@
     <button type="button" class="ph g" style="--r:0.773" data-full="islam-walk" aria-label="Открыть фото: Ислам Махачев на корте"><img src="assets/img/cup/islam-walk-s.webp" width="640" height="828" alt="Ислам Махачев на корте" loading="lazy"></button>
     <button type="button" class="ph g" style="--r:0.668" data-full="balls" aria-label="Открыть фото: Мячи для падела"><img src="assets/img/cup/balls-s.webp" width="640" height="958" alt="Мячи для падела" loading="lazy"></button>
     <button type="button" class="ph g" style="--r:0.773" data-full="four-net" aria-label="Открыть фото: Участники показательного матча после игры"><img src="assets/img/cup/four-net-s.webp" width="640" height="828" alt="Участники показательного матча после игры" loading="lazy"></button>
-    <i class="g-end"></i>
+    <i class="g-end" aria-hidden="true"></i>
   </div>
+  <button type="button" class="pill pill--dark pill--xl gal-more" hidden><span>Показать все 43 фото</span><i class="arr arr--down" aria-hidden="true">↓</i></button>
   <p class="note">Фото: Абубакр, Эмилия и Амина.</p>
 </section>
 
-<!-- 7. КЕМП -->
-<section class="sec campday" id="camp" aria-labelledby="camp-h">
-  <div class="cd-text">
-    <p class="e-dates e-dates-s"><time datetime="2026-11-29">29&nbsp;ноября</time> - <time datetime="2026-12-04">4&nbsp;декабря</time></p>
-    <h2 class="h2" id="camp-h">Падел-кемп с&nbsp;тренерами мирового тура</h2>
-    <p class="lead">Мигель Ламперти, Даниэль Гамарра и Хорхе Родригес провели кемп Федерации падела Дагестана в POUND4PADEL.</p>
+<!-- ============ 7. КЕМП ============ -->
+<section class="sec ev-camp" id="camp" aria-labelledby="camp-h">
+  <div class="camp">
+    <div class="camp-text" data-reveal>
+      <p class="stamp stamp--lime camp-dates"><time datetime="2026-11-29">29&nbsp;ноября</time> - <time datetime="2026-12-04">4&nbsp;декабря</time></p>
+      <h2 class="h2" id="camp-h">Падел-кемп с&nbsp;тренерами мирового тура</h2>
+      <p class="sec-lead">Мигель Ламперти, Даниэль Гамарра и Хорхе Родригес провели кемп Федерации падела Дагестана в POUND4PADEL.</p>
+    </div>
+    <ul class="coaches" aria-label="Тренеры кемпа">
+      <li class="coach" data-reveal><div class="coach-ph"><img src="assets/img/miguel-lamperti.png" width="500" height="500" alt="Мигель Ламперти" loading="lazy"></div><p class="coach-n">Мигель Ламперти</p><p class="coach-r">Игрок мирового тура</p></li>
+      <li class="coach" data-reveal style="--d:.07s"><div class="coach-ph"><img src="assets/img/daniel-gamarra.jpg" width="800" height="1199" alt="Даниэль Гамарра" loading="lazy"></div><p class="coach-n">Даниэль Гамарра</p><p class="coach-r">Тренер JR Sports</p></li>
+      <li class="coach" data-reveal style="--d:.14s"><div class="coach-ph"><img src="assets/img/jorge-rodriguez.jpg" width="1765" height="2082" alt="Хорхе Родригес" loading="lazy"></div><p class="coach-n">Хорхе Родригес</p><p class="coach-r">Основатель JR Sports</p></li>
+    </ul>
   </div>
-  <ul class="coaches" aria-label="Тренеры кемпа">
-    <li class="coach"><div class="coach-ph"><img src="assets/img/miguel-lamperti.png" width="500" height="500" alt="Мигель Ламперти" loading="lazy"></div><p class="coach-n">Мигель Ламперти</p><p class="coach-r">Игрок мирового тура</p></li>
-    <li class="coach"><div class="coach-ph"><img src="assets/img/daniel-gamarra.jpg" width="800" height="1199" alt="Даниэль Гамарра" loading="lazy"></div><p class="coach-n">Даниэль Гамарра</p><p class="coach-r">Тренер JR Sports</p></li>
-    <li class="coach"><div class="coach-ph"><img src="assets/img/jorge-rodriguez.jpg" width="1765" height="2082" alt="Хорхе Родригес" loading="lazy"></div><p class="coach-n">Хорхе Родригес</p><p class="coach-r">Основатель JR Sports</p></li>
-  </ul>
 </section>
 
-<!-- 8. УЧАСТИЕ -->
-<section class="sec join" aria-label="Участие в событиях клуба">
-  <div class="join-c"><h2 class="h2">Хотите участвовать?</h2><p class="lead">Узнайте в клубе о следующих турнирах и кемпах.</p><a class="btn btn-lime btn-lg" href="tel:+79628988884"><span>Узнать об участии</span></a></div>
-  <div class="join-c"><h2 class="h2">Станьте частью события.</h2><p class="lead">Приглашаем бренды и компании к сотрудничеству.</p><a class="btn btn-beige btn-lg" href="tel:+79628988884"><span>Обсудить партнёрство</span></a></div>
+<!-- ============ 8. УЧАСТИЕ ============ -->
+<section class="sec ev-join" aria-label="Участие в событиях клуба">
+  <div class="join">
+    <div class="join-c join-c--navy" data-reveal>
+      <h2 class="h2">Хотите участвовать?</h2>
+      <p class="lead">Узнайте в клубе о следующих турнирах и кемпах.</p>
+      <a class="pill pill--lime pill--xl" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B2%20%D1%82%D1%83%D1%80%D0%BD%D0%B8%D1%80%D0%B0%D1%85%20%D0%B8%20%D0%BA%D0%B5%D0%BC%D0%BF%D0%B0%D1%85%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B8%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B."><span>Узнать об участии</span><i class="arr" aria-hidden="true">↗</i></a>
+    </div>
+    <div class="join-c" data-reveal style="--d:.08s">
+      <h2 class="h2">Станьте частью события.</h2>
+      <p class="lead">Приглашаем бренды и компании к сотрудничеству.</p>
+      <a class="pill pill--dark pill--xl" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D0%BA%D0%BB%D1%83%D0%B1%D0%BE%D0%BC%20POUND4PADEL."><span>Обсудить партнёрство</span><i class="arr" aria-hidden="true">↗</i></a>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<!-- 8. ПОДВАЛ -->
-<footer class="sec foot" id="footer" data-sec="7" data-score="ГЕЙМ">
-  <div class="wm wm-foot" aria-hidden="true"><span class="wm-in">ГЕЙМ</span></div>
-  <div class="foot-top">
-    <h2 class="h2 h2-xl foot-h"><span>Встретимся</span> <span>на корте.</span></h2>
-    <a class="btn btn-lime btn-lg foot-cta" href="https://app.pound4padel.pro/"><span>Забронировать</span></a>
+<footer class="ftr" id="footer">
+  <div class="ftr-in">
+    <div class="ftr-about">
+      <a class="ftr-logo" href="./" aria-label="POUND4PADEL, на главную"><img src="assets/img/logo-blue.svg" alt="POUND4PADEL" width="1180" height="410" loading="lazy"></a>
+      <p>Первый падел-центр в Дагестане, основанный Исламом Махачевым.</p>
+    </div>
+    <div class="ftr-col">
+      <p class="ftr-k">Игра</p>
+      <a href="https://app.pound4padel.pro/free">Выбрать время ↗</a>
+      <a href="./#first-game">Первый раз</a>
+      <a href="./#courts">Корты и цены</a>
+      <a href="./#formats">Тренировки и форматы</a>
+    </div>
+    <div class="ftr-col">
+      <p class="ftr-k">Клуб</p>
+      <a href="./#club">О клубе</a>
+      <a href="women.html">Женская пятница</a>
+      <a href="events.html">Афиша и события</a>
+      <a href="./#contacts">Как добраться</a>
+      <a href="tel:+79628988884">+7 962 898-88-84</a>
+    </div>
+    <div class="ftr-col">
+      <p class="ftr-k">Ещё</p>
+      <a href="equipment.html">P4P Shop</a>
+      <a href="investors.html">Инвесторам</a>
+      <a href="privacy.html">Политика конфиденциальности · черновик</a>
+      <a href="cookies.html">Cookies и хранилище браузера</a>
+    </div>
   </div>
-  <div class="contacts" id="contacts">
-    <div class="ct">
-      <p class="ct-l mono">Адрес клуба</p>
-      <p class="ct-v">Махачкала, ул. Хаджи Булача, 4</p>
-    </div>
-    <div class="ct">
-      <p class="ct-l mono">Телефон</p>
-      <a class="btn btn-beige" href="tel:+79628988884"><span>Позвонить</span></a>
-    </div>
-    <div class="ct">
-      <p class="ct-l mono">Часы работы</p>
-      <p class="ct-v">Ежедневно 07:00-01:00</p>
-    </div>
-  </div>
-  <div class="foot-bot">
-    <a href="https://pound-4-padel.ru/privacy.html">Политика конфиденциальности · черновик</a>
-    <a href="#top" class="to-top">Наверх</a>
-    <a href="https://pound-4-padel.ru/cookies.html">Cookies и хранилище браузера</a>
+  <div class="ftr-bottom">
+    <span>© POUND4PADEL, 2026 · Махачкала, ежедневно 07:00-01:00</span>
+    <a class="to-top" href="#top">Наверх ↑</a>
   </div>
 </footer>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
   <img class="lb-img" alt="">
   <p class="lb-n" aria-live="polite"></p>
-  <button type="button" class="lb-b lb-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.6"/></svg></button>
-  <button type="button" class="lb-b lb-p" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
-  <button type="button" class="lb-b lb-f" aria-label="Следующее фото"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  <button type="button" class="lb-b lb-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <button type="button" class="lb-b lb-p" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <button type="button" class="lb-b lb-f" aria-label="Следующее фото"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
-<script src="js/events.js"></script>
+<script src="js/site.js" defer></script>
+<script type="module" src="js/events.js"></script>
 </body>
 </html>

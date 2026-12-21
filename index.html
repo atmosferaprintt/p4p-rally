@@ -1,330 +1,339 @@
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>POUND4PADEL · Падел в Махачкале</title>
-<meta name="description" content="POUND4PADEL: первый падел-центр в Дагестане, основанный Исламом Махачевым.">
-<meta name="theme-color" content="#1F43D6">
+<meta name="description" content="POUND4PADEL: падел под крышей и на улице в Махачкале. Первый падел-центр в Дагестане, основанный Исламом Махачевым.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/logo-blue.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/oswald-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<script>(function(d){d.classList.replace('no-js','js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},6000)}})(document.documentElement);</script>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">К содержанию</a>
 
-<!-- 0. ШАПКА -->
 <header class="hdr" id="hdr">
-  <nav class="hdr-nav hdr-l" aria-label="Клуб">
-    <a href="https://pound-4-padel.ru/club.html">Наши филиалы</a>
-    <a href="https://pound-4-padel.ru/women.html">Женский день</a>
-    <a href="https://pound-4-padel.ru/equipment.html">P4P SHOP</a>
+  <a class="hdr-logo" href="./" aria-label="POUND4PADEL, на главную">
+    <img src="assets/img/logo-blue.svg" alt="POUND4PADEL" width="1180" height="410">
+  </a>
+  <nav class="hdr-nav" id="nav" aria-label="Основное меню">
+    <ul>
+      <li><a href="#first-game">Первый раз</a></li>
+      <li><a href="#courts">Корты и цены</a></li>
+      <li><a href="#formats">Тренировки</a></li>
+      <li><a href="#club">О клубе</a></li>
+      <li><a href="#contacts">Как добраться</a></li>
+      <li class="nav-more" aria-hidden="true"><div class="nav-sep"></div></li>
+      <li class="nav-more"><a href="women.html">Женская пятница</a></li>
+      <li class="nav-more"><a href="events.html">Афиша и события</a></li>
+      <li class="nav-more"><a href="equipment.html">P4P Shop</a></li>
+      <li class="nav-more"><a href="investors.html">Инвесторам</a></li>
+      <li class="nav-more" aria-hidden="true"><div class="nav-sep"></div></li>
+      <li class="nav-more nav-sub"><a href="tel:+79628988884">Позвонить: +7 962 898-88-84</a></li>
+    </ul>
   </nav>
-  <a class="hdr-logo" href="./" aria-label="POUND4PADEL, главная"><img src="assets/img/logo.svg" alt="POUND4PADEL" width="1180" height="410"></a>
-  <div class="hdr-r">
-    <nav class="hdr-nav" aria-label="Разделы">
-      <a href="events.html">Афиша</a>
-      <a href="https://pound-4-padel.ru/investors.html">Инвесторам</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <span class="hdr-city">Махачкала</span>
-    <a class="btn btn-lime btn-sm mag" href="https://app.pound4padel.pro/"><span>Забронировать</span></a>
-    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="mmenu">Меню</button>
+  <div class="hdr-actions">
+    <a class="pill pill--lime hdr-book" href="https://app.pound4padel.pro/free"><span>Выбрать время</span><i class="arr" aria-hidden="true">↗</i></a>
+    <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-t">Меню</span><i class="menu-ic" aria-hidden="true"></i><span class="sr">Открыть меню</span></button>
   </div>
 </header>
 
-<div class="mmenu" id="mmenu" hidden>
-  <nav class="mmenu-nav" aria-label="Меню">
-    <a href="https://pound-4-padel.ru/club.html">Наши филиалы</a>
-    <a href="https://pound-4-padel.ru/women.html">Женский день</a>
-    <a href="https://pound-4-padel.ru/equipment.html">P4P SHOP</a>
-    <a href="events.html">Афиша</a>
-    <a href="https://pound-4-padel.ru/investors.html">Инвесторам</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
-  <a class="btn btn-lime" href="https://app.pound4padel.pro/"><span>Забронировать</span></a>
-  <p class="mmenu-city">Махачкала</p>
-</div>
-
 <main id="main">
 
-<!-- 1. ПЕРВЫЙ ЭКРАН -->
-<section class="sec hero" id="top" data-sec="0" data-score="0" aria-label="POUND4PADEL">
-  <div class="wm wm-hero" aria-hidden="true"><span class="wm-in">0</span></div>
-  <div class="sec-tags" aria-hidden="true">
-    <span class="stamp stamp-ink">СЦЕНА 01</span>
-    <span class="mono">КОРТ 01 · 20 × 10 М</span>
-  </div>
-  <div class="hero-grid">
+<!-- 01. ОБЛОЖКА -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-card">
     <div class="hero-text">
-      <h1 class="h1"><span class="h1-l h1-a">Характер.</span> <span class="h1-l h1-b">В игре.</span></h1>
-      <p class="hero-sub"><span>Первый падел-центр в Дагестане,</span> <span>основанный Исламом Махачевым.</span></p>
-      <div class="quick">
-        <p class="quick-t mono">Как играем сегодня?</p>
-        <div class="quick-b">
-          <a class="btn btn-ink mag" href="https://pound-4-padel.ru/club.html"><span>Первый раз</span></a>
-          <a class="btn btn-beige mag" href="https://pound-4-padel.ru/club.html"><span>С друзьями</span></a>
-          <a class="btn btn-ink mag" href="https://pound-4-padel.ru/club.html"><span>С тренером</span></a>
-        </div>
+      <p class="hero-meta"><i class="dot" aria-hidden="true"></i>Махачкала · ежедневно 07:00-01:00</p>
+      <h1 class="hero-title" id="hero-title"><span>Характер.</span> <span class="hl">В игре.</span></h1>
+      <p class="hero-sub"><b>Падел под крышей и на улице.</b> Первый падел-центр в Дагестане, основанный Исламом Махачевым.</p>
+      <div class="btns">
+        <a class="pill pill--lime pill--xl" href="https://app.pound4padel.pro/free"><span>Выбрать время</span><i class="arr" aria-hidden="true">↗</i></a>
+        <a class="pill pill--ghost pill--xl" href="#first-game"><span>Я впервые</span><i class="arr arr--down" aria-hidden="true">↓</i></a>
       </div>
+      <p class="hero-note">Ракетки и мячи входят в аренду</p>
     </div>
     <figure class="hero-photo">
-      <img class="hero-img" src="assets/img/islam-outdoor-photo-v2-1672.webp" srcset="assets/img/islam-outdoor-photo-v2-800.webp 800w, assets/img/islam-outdoor-photo-v2-1672.webp 1672w" sizes="(max-width: 760px) 92vw, 46vw" width="1672" height="941" alt="Ислам Махачев на падел-корте в фирменной форме POUND4PADEL." fetchpriority="high">
-      <span class="hero-photo-cap mono" aria-hidden="true">42.98° С.Ш. 47.50° В.Д.</span>
+      <img src="assets/img/islam-outdoor-photo-v2-1672.webp" srcset="assets/img/islam-outdoor-photo-v2-800.webp 800w, assets/img/islam-outdoor-photo-v2-1672.webp 1672w" sizes="(max-width: 960px) 94vw, 46vw" width="1672" height="941" alt="Ислам Махачев на падел-корте в форме POUND4PADEL" fetchpriority="high">
     </figure>
+    <i class="ball" aria-hidden="true"><i class="ball-sq"><i class="ball-seam"></i></i></i>
   </div>
-  <div class="serve" aria-hidden="true"><span class="serve-x"></span><span class="mono serve-t">↓ 00:00</span></div>
 </section>
 
-<!-- 2. АФИША: итоги первого чемпионата -->
-<section class="sec afisha" id="afisha" data-sec="1" data-score="15">
-  <div class="wm wm-afisha" aria-hidden="true"><span class="wm-in">15</span></div>
-  <div class="afisha-in">
-    <div class="afisha-head">
-      <h2 class="h2">Афиша клуба.</h2>
-      <a class="btn btn-beige mag" href="events.html"><span>Все события</span></a>
+<!-- 02. КОРТЫ И ЦЕНЫ -->
+<section class="sec" id="courts" aria-labelledby="courts-title">
+  <div class="sec-head" data-reveal>
+    <div class="sec-head__main"><h2 class="h2" id="courts-title">Корты и цены.</h2></div>
+    <p class="sec-lead">Под крышей и на улице. В расписании указана цена за весь корт на выбранные день и время.</p>
+  </div>
+  <div class="courts">
+    <article class="court" data-reveal>
+      <div class="court-ph"><img src="assets/img/cup/above-1-s.webp" srcset="assets/img/cup/above-1-s.webp 860w, assets/img/cup/above-1.webp 1616w" sizes="(max-width: 760px) 94vw, 48vw" width="1616" height="1080" alt="Крытый корт POUND4PADEL, вид сверху" loading="lazy"></div>
+      <div class="court-b">
+        <h3 class="court-t">Под крышей</h3>
+        <p class="court-d">Крытые корты клуба. Играть можно в любую погоду.</p>
+        <a class="pill pill--dark" href="https://app.pound4padel.pro/free"><span>Свободное время</span><i class="arr" aria-hidden="true">↗</i></a>
+      </div>
+    </article>
+    <article class="court" data-reveal style="--d:.06s">
+      <div class="court-ph"><img src="assets/img/play-court.webp" width="1672" height="941" alt="Открытые корты POUND4PADEL, вид сверху" loading="lazy"></div>
+      <div class="court-b">
+        <h3 class="court-t">На улице</h3>
+        <p class="court-d">Открытые корты клуба.</p>
+        <a class="pill pill--dark" href="https://app.pound4padel.pro/free"><span>Свободное время</span><i class="arr" aria-hidden="true">↗</i></a>
+      </div>
+    </article>
+  </div>
+  <ul class="terms" data-reveal>
+    <li class="term"><p class="term-t">Цена за весь корт</p><p class="term-d">Не за человека. Зависит от дня и времени.</p></li>
+    <li class="term"><p class="term-t">Бронь от 1 часа</p><p class="term-d">Время и корт выбираете в расписании.</p></li>
+    <li class="term"><p class="term-t">Свободное время онлайн</p><p class="term-d">Расписание открывается сразу, без звонка.</p></li>
+    <li class="term"><p class="term-t">Двое на двое</p><p class="term-d">Обычно на корте четыре игрока.</p></li>
+  </ul>
+</section>
+
+<!-- 03. ПЕРВАЯ ИГРА -->
+<section class="sec" id="first-game" aria-labelledby="first-title">
+  <div class="sec-head" data-reveal>
+    <div class="sec-head__main"><h2 class="h2" id="first-title">Впервые на корте?</h2></div>
+    <p class="sec-lead">Опыт в теннисе не нужен. Помощь тренера при знакомстве с игрой включена.</p>
+  </div>
+  <div class="first">
+    <div class="first-l">
+      <figure class="window first-vid" data-reveal>
+        <video class="fv" muted playsinline preload="none" poster="assets/video/padel-rally-poster.jpg" width="1280" height="720" aria-label="Розыгрыш в паделе: мяч отскакивает от стеклянной стены и остаётся в игре">
+          <source src="assets/video/padel-rally.mp4" type="video/mp4">
+        </video>
+        <button class="fv-play" type="button" aria-label="Смотреть розыгрыш, 7 секунд"><i class="fv-ic" aria-hidden="true"></i><span>Как играют в падел · 7 секунд</span></button>
+      </figure>
+      <div class="rule" data-reveal>
+        <h3 class="h3">Что нужно знать</h3>
+        <ul class="rule-list">
+          <li><p>В падел обычно играют <b>двое на двое</b>. Мяч может отскочить от стекла и остаться в игре.</p></li>
+          <li><p><b>Инвентарь уже есть.</b> Ракетки и мячи входят в аренду корта.</p></li>
+          <li><p><b>Возьмите с собой</b> спортивную одежду, обувь для корта и воду.</p></li>
+        </ul>
+      </div>
     </div>
-    <p class="camp-dates"><time datetime="2026-12-05">5</time>-<time datetime="2026-12-06">6 декабря</time></p>
-    <div class="camp-text">
+      <div class="ways">
+        <div class="way way--main" data-reveal>
+          <h3 class="way-t">Нас четверо</h3>
+          <p class="way-d">Выберите корт и время. В расписании указана цена за весь корт.</p>
+          <a class="pill pill--lime" href="https://app.pound4padel.pro/free"><span>Выбрать время</span><i class="arr" aria-hidden="true">↗</i></a>
+        </div>
+        <div class="way" data-reveal style="--d:.05s">
+          <h3 class="way-t">Ищу компанию</h3>
+          <p class="way-d">Укажите свой уровень и удобный день. Спросите, есть ли подходящая игра.</p>
+          <a class="pill pill--wa" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%98%D1%89%D1%83%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8E%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D0%B0%D0%B4%D0%B5%D0%BB%D0%B0.%20%D0%9C%D0%BE%D0%B9%20%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%3A%20.%20%D0%A3%D0%B4%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%3A%20.%20%D0%95%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%85%D0%BE%D0%B4%D1%8F%D1%89%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0%3F"><span>Спросить в WhatsApp</span><i class="arr" aria-hidden="true">↗</i></a>
+        </div>
+        <div class="way" data-reveal style="--d:.1s">
+          <h3 class="way-t">Хочу с тренером</h3>
+          <p class="way-d">Короткое знакомство с игрой включено. Полное занятие обсудите с клубом.</p>
+          <a class="pill pill--wa" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D1%81%20%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%BE%D0%BC.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F."><span>Уточнить стоимость</span><i class="arr" aria-hidden="true">↗</i></a>
+        </div>
+        <div class="way" data-reveal style="--d:.15s">
+          <h3 class="way-t">С ребёнком</h3>
+          <p class="way-d">Спросите, с какого возраста можно играть и есть ли детские ракетки.</p>
+          <a class="pill pill--wa" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%81%D1%82%D0%B8%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D0%B0%D0%B4%D0%B5%D0%BB.%20%D0%92%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%3A%20.%20%D0%A1%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B8%D0%B3%D1%80%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%BB%D0%B8%20%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D0%BA%D0%B8%3F"><span>Спросить в WhatsApp</span><i class="arr" aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- 04. КЛУБ -->
+<section class="sec" id="club" aria-labelledby="club-title">
+  <div class="sec-head" data-reveal>
+    <div class="sec-head__main"><h2 class="h2" id="club-title"><span class="h2-line">Больше, чем игра.</span> <span class="h2-line h2-line--blue">Встречи и турниры.</span></h2></div>
+    <div class="sec-head__side">
+      <p class="sec-lead">Посмотрите корты, раздевалку и места для отдыха. Познакомьтесь с клубом до первой игры.</p>
+      <a class="tlink" href="#contacts"><span>Как добраться</span><i class="arr arr--down" aria-hidden="true">↓</i></a>
+    </div>
+  </div>
+  <div class="club-grid" data-reveal>
+    <figure class="window"><img src="assets/img/club-community-1600.webp" width="1600" height="1067" alt="Игроки клуба на корте POUND4PADEL" loading="lazy" style="object-position:50% 45%"></figure>
+    <figure class="window"><img src="assets/img/club-opening.webp" width="1800" height="1200" alt="Открытие клуба POUND4PADEL" loading="lazy" style="object-position:45% 40%"></figure>
+    <figure class="window"><img src="assets/img/cup/stairs-s.webp" srcset="assets/img/cup/stairs-s.webp 860w, assets/img/cup/stairs.webp 1616w" sizes="(max-width: 960px) 47vw, 24vw" width="1616" height="1080" alt="Ислам Махачев поднимается на балкон клуба" loading="lazy" style="object-position:40% 40%"></figure>
+    <figure class="window"><img src="assets/img/cup/balcony-s.webp" srcset="assets/img/cup/balcony-s.webp 860w, assets/img/cup/balcony.webp 1616w" sizes="(max-width: 960px) 94vw, 48vw" width="1616" height="1080" alt="Зрители на балконе клуба во время чемпионата" loading="lazy" style="object-position:50% 40%"></figure>
+  </div>
+</section>
+
+<!-- 05. ФОРМАТЫ -->
+<section class="sec" id="formats" aria-labelledby="formats-title">
+  <div class="sec-head" data-reveal>
+    <div class="sec-head__main"><h2 class="h2" id="formats-title">Форматы клуба.</h2></div>
+    <p class="sec-lead">Женский день, занятия с тренером и игры для компании. Условия уточните в клубе.</p>
+  </div>
+  <div class="formats">
+    <article class="fmt" id="women" data-reveal>
+      <div class="fmt-ph"><img src="assets/img/women-friday.jpg" width="1536" height="1024" alt="Участницы женского дня на падел-корте" loading="lazy"></div>
+      <div class="fmt-b">
+        <h3 class="fmt-t"><span class="h2-line">Пятница.</span> <span class="h2-line h2-line--red">Её игра.</span></h3>
+        <p class="fmt-d">Женский день в POUND4PADEL. Встретиться с подругами и выйти на корт.</p>
+        <div class="btns">
+          <a class="pill pill--dark" href="women.html"><span>О женском дне</span><i class="arr" aria-hidden="true">→</i></a>
+          <a class="pill pill--wa" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%20%D0%B2%20%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F."><span>Уточнить пятницу</span><i class="arr" aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </article>
+    <article class="fmt" data-reveal style="--d:.06s">
+      <div class="fmt-ph"><img src="assets/img/cup/serve-above-s.webp" srcset="assets/img/cup/serve-above-s.webp 640w, assets/img/cup/serve-above.webp 1080w" sizes="(max-width: 960px) 94vw, 31vw" width="1080" height="1616" alt="Подача на крытом корте, вид сверху" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="fmt-b">
+        <h3 class="fmt-t">Тренировки</h3>
+        <p class="fmt-d">Короткое знакомство с игрой входит в первую игру. Полное занятие с тренером обсудите с клубом.</p>
+        <div class="btns"><a class="pill pill--wa" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D1%81%20%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%BE%D0%BC.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F."><span>Уточнить стоимость</span><i class="arr" aria-hidden="true">↗</i></a></div>
+      </div>
+    </article>
+    <article class="fmt" data-reveal style="--d:.12s">
+      <div class="fmt-ph"><img src="assets/img/cup/four-net-s.webp" srcset="assets/img/cup/four-net-s.webp 640w, assets/img/cup/four-net.webp 1200w" sizes="(max-width: 960px) 94vw, 31vw" width="1200" height="1553" alt="Четыре игрока у сетки на корте POUND4PADEL" loading="lazy" style="object-position:50% 35%"></div>
+      <div class="fmt-b">
+        <h3 class="fmt-t">Для компании</h3>
+        <p class="fmt-d">Друзья, коллеги, семья. Напишите, сколько вас и когда удобно, клуб подскажет формат.</p>
+        <div class="btns"><a class="pill pill--wa" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D0%B0%D1%81%20%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%2C%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D1%81%D1%8B%D0%B3%D1%80%D0%B0%D1%82%D1%8C%20.%20%D0%95%D1%81%D1%82%D1%8C%20%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%D0%BA%D0%B8.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C."><span>Спросить в WhatsApp</span><i class="arr" aria-hidden="true">↗</i></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 06. АФИША -->
+<section class="sec" id="afisha" aria-labelledby="afisha-title">
+  <div class="sec-head" data-reveal>
+    <div class="sec-head__main"><h2 class="h2" id="afisha-title">Афиша клуба.</h2></div>
+    <a class="tlink" href="events.html"><span>Все события</span><i class="arr" aria-hidden="true">→</i></a>
+  </div>
+  <article class="cup">
+    <div class="cup-card" data-reveal>
+      <p class="stamp stamp--lime"><time datetime="2026-12-05">5</time>-<time datetime="2026-12-06">6 декабря</time></p>
       <h3 class="h3">Первый чемпионат Дагестана по паделу</h3>
       <p class="lead">Два дня игр в POUND4PADEL, показательный матч и награждение победителей.</p>
-      <div class="btns"><a class="btn btn-lime mag" href="events.html#championship"><span>Как это было</span></a></div>
+      <div class="btns"><a class="pill pill--dark" href="events.html#championship"><span>Как это было</span><i class="arr" aria-hidden="true">→</i></a></div>
     </div>
-    <div class="cup-one" aria-hidden="true"></div>
+    <figure class="window cup-film" data-reveal style="--d:.06s"><img src="assets/img/cup/four-s.webp" srcset="assets/img/cup/four-s.webp 860w, assets/img/cup/four.webp 1616w" sizes="(max-width: 960px) 94vw, 56vw" width="1616" height="1080" alt="Участники показательного матча на корте POUND4PADEL, двое в белых папахах" loading="lazy"></figure>
+  </article>
+  <div class="cup-strip" data-reveal>
+    <figure class="window"><img src="assets/img/cup/papakha-s.webp" srcset="assets/img/cup/papakha-s.webp 640w, assets/img/cup/papakha.webp 1200w" sizes="(max-width: 760px) 31vw, 16vw" width="1200" height="1553" alt="Даниэль Гамарра в папахе приветствует зрителей" loading="lazy" style="object-position:50% 30%"></figure>
+    <figure class="window"><img src="assets/img/cup/hug-sq.webp" width="880" height="880" alt="Ислам Махачев и Мигель Ламперти обнимаются на корте, вид сверху" loading="lazy"></figure>
+    <figure class="window"><img src="assets/img/cup/high-five-s.webp" srcset="assets/img/cup/high-five-s.webp 640w, assets/img/cup/high-five.webp 1080w" sizes="(max-width: 760px) 31vw, 16vw" width="1080" height="1616" alt="Ислам Махачев и Мигель Ламперти отбивают пять" loading="lazy" style="object-position:50% 30%"></figure>
+    <div class="cup-cap">
+      <p>Ислам Махачев, Мигель Ламперти и Даниэль Гамарра на показательном матче. Гости вышли к зрителям в папахах.</p>
+      <a class="tlink" href="events.html#gallery"><span>Все фото чемпионата</span><i class="arr" aria-hidden="true">→</i></a>
+    </div>
   </div>
-  <div class="cup-film"><img src="assets/img/cup/four.webp" width="1616" height="1080" alt="Участники показательного матча на корте POUND4PADEL, двое в белых папахах" loading="lazy"><i class="cup-red" aria-hidden="true"></i></div>
-  <p class="cup-say"><span>Имена,</span> <span>которые запомнят.</span></p>
-  <div class="cup-grid">
-    <figure class="cg cg-a"><img src="assets/img/cup/papakha.webp" width="1200" height="1553" alt="Даниэль Гамарра в папахе приветствует зрителей" loading="lazy"></figure>
-    <figure class="cg cg-b"><img src="assets/img/cup/four.webp" width="1616" height="1080" alt="Участники показательного матча на корте" loading="lazy"></figure>
-    <figure class="cg cg-c"><img src="assets/img/cup/hug-sq.webp" width="880" height="880" alt="Ислам Махачев и Мигель Ламперти обнимаются на корте, вид сверху" loading="lazy"></figure>
-    <a class="cg cg-d" href="events.html#championship"><span>Все фото</span><svg viewBox="0 0 60 24" width="60" height="24" aria-hidden="true"><path d="M0 12h56M46 2l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
-    <figure class="cg cg-e"><img src="assets/img/cup/high-five.webp" width="1080" height="1616" alt="Ислам Махачев и Мигель Ламперти отбивают пять" loading="lazy"></figure>
+  <div class="cup-next" data-reveal>
+    <span class="cup-next__k">Прошёл</span>
+    <p class="cup-next__t">Падел-кемп с тренерами мирового тура, 29 ноября - 4 декабря</p>
+    <a class="tlink" href="events.html#camp"><span>Подробнее</span><i class="arr" aria-hidden="true">→</i></a>
   </div>
 </section>
 
-<!-- 3. ВПЕРВЫЕ НА КОРТЕ -->
-<section class="sec first" id="first-game" data-sec="2" data-score="30">
-  <div class="first-track">
-    <div class="wm wm-first" aria-hidden="true"><span class="wm-in">30</span></div>
-    <div class="first-floor" aria-hidden="true"></div>
-    <div class="fp fp-0">
-      <div class="sec-tags" aria-hidden="true">
-        <span class="stamp stamp-ink">СЦЕНА 03</span>
-        <span class="mono">КОРТ 01 · 20 × 10 М</span>
+<!-- 07. КОНТАКТЫ -->
+<section class="contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="contacts-card" id="contacts-stage">
+    <canvas class="c-gl" aria-hidden="true"></canvas>
+    <div class="contacts-head">
+      <h2 class="h2 h2--xl" id="contacts-title"><span class="h2-line">Встретимся</span> <span class="h2-line h2-line--lime">на корте.</span></h2>
+      <a class="pill pill--lime pill--xl" href="https://app.pound4padel.pro/free"><span>Выбрать время</span><i class="arr" aria-hidden="true">↗</i></a>
+    </div>
+    <div class="c-pit" aria-hidden="true"></div>
+    <dl class="c-grid">
+      <div class="c-cell">
+        <dt class="c-k">Адрес клуба</dt>
+        <dd class="c-v">Махачкала, ул. Хаджи Булача, 4</dd>
+        <dd class="c-acts"><a class="c-btn" href="https://yandex.ru/maps/?text=POUND4PADEL%20%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0">Маршрут <i class="arr" aria-hidden="true">↗</i></a></dd>
       </div>
-      <h2 class="h2 h2-xl first-h"><span>Впервые</span> <span>на корте?</span></h2>
-      <p class="lead first-lead">Опыт в теннисе не нужен. Помощь тренера при знакомстве с игрой включена.</p>
-    </div>
-    <ul class="facts">
-      <li class="fp fact">
-        <img class="fact-ph fact-ph-balls" src="assets/img/cup/balls-s.webp" width="640" height="958" alt="Мячи для падела" loading="lazy">
-        <span class="fact-z mono" aria-hidden="true">ЗОНА 01</span>
-        <span class="fact-n" aria-hidden="true">01</span>
-        <h3 class="h3">Инвентарь уже есть</h3>
-        <p>Ракетки и мячи входят в аренду корта.</p>
-      </li>
-      <li class="fp fact">
-        <img class="fact-ph fact-ph-shoes" src="assets/img/cup/shoes-s.webp" width="640" height="958" alt="Обувь и форма для корта" loading="lazy">
-        <span class="fact-z mono" aria-hidden="true">ЗОНА 02</span>
-        <span class="fact-n" aria-hidden="true">02</span>
-        <h3 class="h3">Возьмите с собой</h3>
-        <p>Спортивную одежду, обувь для корта и воду.</p>
-      </li>
-      <li class="first-net" aria-hidden="true"><span class="mono">СЕТКА</span></li>
-      <li class="fp fact">
-        <img class="fact-ph fact-ph-handshake" src="assets/img/cup/handshake-s.webp" width="640" height="828" alt="Игроки приветствуют друг друга у сетки" loading="lazy">
-        <span class="fact-z mono" aria-hidden="true">ЗОНА 03</span>
-        <span class="fact-n" aria-hidden="true">03</span>
-        <h3 class="h3">Приходите без компании?</h3>
-        <p>Позвоните в клуб, чтобы обсудить участие и удобное время.</p>
-      </li>
-    </ul>
-    <div class="fp fp-end">
-      <div class="btns btns-col">
-        <a class="btn btn-lime btn-lg mag" href="https://app.pound4padel.pro/"><span>Перейти к бронированию</span></a>
-        <a class="btn btn-beige mag" href="https://pound-4-padel.ru/club.html"><span>О первом визите</span></a>
+      <div class="c-cell">
+        <dt class="c-k">Телефон и WhatsApp</dt>
+        <dd class="c-v"><a href="tel:+79628988884">+7 962 898-88-84</a></dd>
+        <dd class="c-acts">
+          <a class="c-btn" href="tel:+79628988884">Позвонить</a>
+          <a class="c-btn" href="https://wa.me/79628988884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D0%BB%D1%83%D0%B1%D1%83%20POUND4PADEL.">WhatsApp <i class="arr" aria-hidden="true">↗</i></a>
+          <button class="c-btn" type="button" data-copy="+7 962 898-88-84">Скопировать</button>
+        </dd>
       </div>
-      <p class="ask"><span class="mono">Вопросы перед игрой:</span> <a class="btn btn-ink mag" href="tel:+79628988884"><span>Позвонить</span></a></p>
-    </div>
+      <div class="c-cell">
+        <dt class="c-k">Часы работы</dt>
+        <dd class="c-v">Ежедневно <span class="nw">07:00-01:00</span></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
-<!-- 4. КЛУБ -->
-<section class="sec club" id="club" data-sec="3" data-score="40">
-  <div class="wm wm-club" aria-hidden="true"><span class="wm-in">40</span></div>
-  <div class="sec-tags" aria-hidden="true">
-    <span class="stamp stamp-ink">СЦЕНА 04</span>
-    <span class="mono">42.98° С.Ш. 47.50° В.Д.</span>
-  </div>
-  <h2 class="h2 h2-xl club-h"><span>Больше, чем игра.</span> <span>Встречи и турниры.</span></h2>
-  <div class="club-grid">
-    <div class="club-text">
-      <p class="lead">Посмотрите корты, раздевалку и места для отдыха. Познакомьтесь с клубом до первой игры.</p>
-      <a class="btn btn-beige mag" href="https://pound-4-padel.ru/club.html"><span>О клубе</span></a>
-    </div>
-    <figure class="shot shot-club"><img src="assets/img/cup/balcony.webp" width="1616" height="1080" alt="Зрители первого чемпионата Дагестана по паделу на балконе клуба" loading="lazy"><span class="shot-edge" aria-hidden="true"></span></figure>
-  </div>
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-in"><span>Больше, чем игра.</span><i></i><span>Встречи и турниры.</span><i></i><span>Пятница.</span><i></i><span>Её игра.</span><i></i><span>Больше, чем игра.</span><i></i><span>Встречи и турниры.</span><i></i><span>Пятница.</span><i></i><span>Её игра.</span><i></i></div>
-  </div>
-</section>
-
-<!-- 5. ЖЕНСКИЙ ДЕНЬ -->
-<section class="sec women" id="women" data-sec="4" data-score="40">
-  <div class="sec-tags" aria-hidden="true">
-    <span class="stamp stamp-beige">СЦЕНА 05</span>
-    <span class="mono">ПТ · КОРТ 01</span>
-  </div>
-  <h2 class="h2 h2-xl women-h"><span>Пятница.</span> <span class="lime">Её игра.</span></h2>
-  <div class="women-grid">
-    <figure class="shot shot-women"><img src="assets/img/women-friday.jpg" width="1536" height="1024" alt="Участницы женского дня на падел-корте" loading="lazy"><span class="shot-edge" aria-hidden="true"></span></figure>
-    <div class="women-text">
-      <p class="lead"><span>Женский день в POUND4PADEL.</span> <span>Встретиться с подругами и выйти на корт.</span></p>
-      <a class="btn btn-lime mag" href="https://pound-4-padel.ru/women.html"><span>О женском дне</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 6. ЭКИПИРОВКА -->
-<section class="sec equip" id="equipment" data-sec="5" data-score="БОЛЬШЕ">
-  <div class="wm wm-equip" aria-hidden="true"><span class="wm-in">БОЛЬШЕ</span></div>
-  <div class="sec-tags" aria-hidden="true">
-    <span class="stamp stamp-ink">СЦЕНА 06</span>
-    <span class="mono">P4P SHOP</span>
-  </div>
-  <div class="equip-grid">
-    <div class="equip-text">
-      <h2 class="h2 h2-xl equip-h">В нашей форме.</h2>
-      <p class="lead"><span>Фирменная ракетка и экипировка.</span> <span>Рассмотрите детали и варианты цвета.</span></p>
-      <a class="btn btn-beige mag" href="https://pound-4-padel.ru/equipment.html"><span>Смотреть экипировку</span></a>
-      <figure class="equip-ph"><img src="assets/img/cup/shirt-s.webp" width="640" height="828" alt="Футболка POUND4PADEL с автографом Ислама Махачева" loading="lazy"></figure>
-    </div>
-    <div class="racket-stage" aria-hidden="true">
-      <div class="racket-pivot"><img class="racket-img" src="assets/img/racket-front-cut.png" width="900" height="1686" alt="" loading="lazy"></div>
-      <span class="racket-shadow"></span>
-    </div>
-    <ul class="products">
-      <li class="prod prod-kit">
-        <div class="kit-stage">
-          <img class="kit kit-front" data-kit="cream" src="assets/img/kit/cream-hanger-s.webp" srcset="assets/img/kit/cream-hanger-s.webp 600w, assets/img/kit/cream-hanger.webp 1200w" sizes="(max-width: 760px) 92vw, 30vw" width="1200" height="1500" alt="Форма клуба, бежевая" loading="lazy">
-          <img class="kit kit-back" data-kit="blue" src="assets/img/kit/blue-hanger-s.webp" srcset="assets/img/kit/blue-hanger-s.webp 600w, assets/img/kit/blue-hanger.webp 1200w" sizes="(max-width: 760px) 92vw, 30vw" width="1200" height="1500" alt="Форма клуба, синяя" loading="lazy">
-        </div>
+<!-- ЕЩЁ: ЭКИПИРОВКА И ИНВЕСТОРАМ -->
+<section class="sec" id="more" aria-label="Экипировка и инвесторам">
+  <div class="more">
+    <article class="more-c more-c--shop" data-reveal>
+      <div class="rk-stage" aria-hidden="true">
+        <img class="rk" src="assets/img/racket-round-700.webp" width="700" height="1224" alt="" loading="lazy">
+      </div>
+      <div class="more-ph kit-ph">
+        <img class="kit-img is-on" data-kit="cream" src="assets/img/kit/cream-hanger-s.webp" srcset="assets/img/kit/cream-hanger-s.webp 600w, assets/img/kit/cream-hanger.webp 1200w" sizes="(max-width: 960px) 94vw, 24vw" width="1200" height="1500" alt="Форма клуба POUND4PADEL, бежевая" loading="lazy">
+        <img class="kit-img" data-kit="blue" src="assets/img/kit/blue-hanger-s.webp" srcset="assets/img/kit/blue-hanger-s.webp 600w, assets/img/kit/blue-hanger.webp 1200w" sizes="(max-width: 960px) 94vw, 24vw" width="1200" height="1500" alt="Форма клуба POUND4PADEL, синяя" loading="lazy">
         <div class="kit-sw" role="group" aria-label="Цвет формы">
-          <button type="button" class="kit-b is-on" data-kit="cream" aria-pressed="true"><i class="sw-c"></i>Бежевая</button>
-          <button type="button" class="kit-b" data-kit="blue" aria-pressed="false"><i class="sw-b"></i>Синяя</button>
+          <button type="button" class="sw is-on" data-kit="cream" aria-pressed="true"><i class="sw-c sw-c--cream" aria-hidden="true"></i>Бежевая</button>
+          <button type="button" class="sw" data-kit="blue" aria-pressed="false"><i class="sw-c sw-c--blue" aria-hidden="true"></i>Синяя</button>
         </div>
-        <a class="prod-a prod-a-kit" href="https://pound-4-padel.ru/equipment.html#kit"><span class="prod-n">Форма клуба</span><span class="prod-i mono" aria-hidden="true">02 →</span></a>
-      </li>
-      <li class="prod prod-racket">
-        <a class="prod-a" href="https://pound-4-padel.ru/equipment.html#racket">
-          <span class="prod-ph"><img src="assets/img/rackets-cutout.png" width="1254" height="1254" alt="Фирменные ракетки POUND4PADEL" loading="lazy"></span>
-          <span class="prod-n">Ракетка</span>
-          <span class="prod-i mono" aria-hidden="true">01 →</span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- 7. ИНВЕСТОРАМ -->
-<section class="sec inv" id="investors" data-sec="6" data-score="БОЛЬШЕ">
-  <div class="sec-tags" aria-hidden="true">
-    <span class="stamp stamp-ink">СЦЕНА 07</span>
-    <span class="mono">3 · 5 · 7</span>
-  </div>
-  <div class="inv-grid">
-    <div class="inv-text">
-      <h2 class="h2 h2-xl inv-h"><span>Новый масштаб</span> <span class="lime">POUND4PADEL.</span></h2>
-      <p class="lead">Архитектурные концепции на 3, 5 и 7 кортов. Планировки, инфраструктура и обзор для инвестора.</p>
-      <a class="btn btn-lime mag" href="https://pound-4-padel.ru/investors.html"><span>Инвесторам</span></a>
-      <div class="inv-tabs" role="group" aria-label="Концепции">
-        <button type="button" class="inv-tab is-on" data-n="3" aria-pressed="true">3</button>
-        <span class="inv-dot" aria-hidden="true">·</span>
-        <button type="button" class="inv-tab" data-n="5" aria-pressed="false">5</button>
-        <span class="inv-dot" aria-hidden="true">·</span>
-        <button type="button" class="inv-tab" data-n="7" aria-pressed="false">7</button>
       </div>
-    </div>
-    <div class="inv-stage">
-      <div class="inv-count" aria-hidden="true"><span class="inv-count-in"><span>3</span><span>5</span><span>7</span></span></div>
-      <div class="inv-frame">
-        <div class="inv-clip">
-        <img class="inv-img is-on" data-n="3" src="assets/img/plan-3.webp" width="1510" height="689" alt="Планировка концепции на три корта" loading="lazy">
-        <img class="inv-img" data-n="5" src="assets/img/plan-5.webp" width="1510" height="689" alt="Планировка концепции на пять кортов" loading="lazy">
-        <img class="inv-img" data-n="7" src="assets/img/plan-7.webp" width="1510" height="689" alt="Планировка концепции на семь кортов" loading="lazy">
-        <img class="inv-img inv-render" data-n="r" src="assets/img/investor-7-straight.webp" width="1536" height="1024" alt="Концепция комплекса POUND4PADEL на семь кортов" loading="lazy">
-        <video class="inv-video" data-n="r" muted playsinline loop preload="none" poster="assets/video/complex-flyover-poster.jpg" aria-hidden="true" tabindex="-1">
-          <source src="assets/video/complex-flyover.mp4" type="video/mp4">
-        </video>
-        </div>
-        <span class="inv-frame-cap mono" aria-hidden="true"><b class="inv-cap-n">03</b> / 07</span>
+      <div class="more-b">
+        <p class="more-k">P4P Shop</p>
+        <h3 class="more-t">Форма и ракетки клуба</h3>
+        <p class="more-d">Покупать ракетку для первого визита не нужно. Ракетки и мячи входят в аренду.</p>
+        <a class="tlink" href="equipment.html"><span>Смотреть экипировку</span><i class="arr" aria-hidden="true">→</i></a>
       </div>
-    </div>
+    </article>
+    <article class="more-c" data-reveal style="--d:.06s">
+      <div class="more-ph"><img src="assets/img/investor-7-straight.webp" width="1536" height="1024" alt="Концепция комплекса POUND4PADEL на семь кортов" loading="lazy"></div>
+      <div class="more-b">
+        <p class="more-k">Инвесторам</p>
+        <h3 class="more-t">Новый масштаб POUND4PADEL</h3>
+        <p class="more-d">Архитектурные концепции на 3, 5 и 7 кортов.</p>
+        <a class="tlink" href="investors.html"><span>Подробнее</span><i class="arr" aria-hidden="true">→</i></a>
+      </div>
+    </article>
   </div>
 </section>
 
 </main>
 
-<!-- 8. ПОДВАЛ -->
-<footer class="sec foot" id="footer" data-sec="7" data-score="ГЕЙМ">
-  <div class="wm wm-foot" aria-hidden="true"><span class="wm-in">ГЕЙМ</span></div>
-  <div class="sec-tags" aria-hidden="true">
-    <span class="stamp stamp-lime">СЦЕНА 08</span>
-    <span class="mono">ЕЖЕДНЕВНО · 07:00-01:00</span>
-  </div>
-  <div class="foot-top">
-    <h2 class="h2 h2-xl foot-h"><span>Встретимся</span> <span>на корте.</span></h2>
-    <a class="btn btn-lime btn-lg mag foot-cta" href="https://app.pound4padel.pro/"><span>Забронировать</span></a>
-  </div>
-  <div class="contacts" id="contacts">
-    <div class="ct">
-      <p class="ct-l mono">Адрес клуба</p>
-      <p class="ct-v">Махачкала, ул. Хаджи Булача, 4</p>
+<footer class="ftr" id="footer">
+  <div class="ftr-in">
+    <div class="ftr-about">
+      <a class="ftr-logo" href="./" aria-label="POUND4PADEL, на главную"><img src="assets/img/logo-blue.svg" alt="POUND4PADEL" width="1180" height="410" loading="lazy"></a>
+      <p>Первый падел-центр в Дагестане, основанный Исламом Махачевым.</p>
     </div>
-    <div class="ct">
-      <p class="ct-l mono">Телефон</p>
-      <a class="btn btn-beige mag" href="tel:+79628988884"><span>Позвонить</span></a>
+    <div class="ftr-col">
+      <p class="ftr-k">Игра</p>
+      <a href="https://app.pound4padel.pro/free">Выбрать время ↗</a>
+      <a href="#first-game">Первый раз</a>
+      <a href="#courts">Корты и цены</a>
+      <a href="#formats">Тренировки и форматы</a>
     </div>
-    <div class="ct">
-      <p class="ct-l mono">Часы работы</p>
-      <p class="ct-v">Ежедневно 07:00-01:00</p>
+    <div class="ftr-col">
+      <p class="ftr-k">Клуб</p>
+      <a href="#club">О клубе</a>
+      <a href="women.html">Женская пятница</a>
+      <a href="events.html">Афиша и события</a>
+      <a href="#contacts">Как добраться</a>
+      <a href="tel:+79628988884">+7 962 898-88-84</a>
+    </div>
+    <div class="ftr-col">
+      <p class="ftr-k">Ещё</p>
+      <a href="equipment.html">P4P Shop</a>
+      <a href="investors.html">Инвесторам</a>
+      <a href="privacy.html">Политика конфиденциальности · черновик</a>
+      <a href="cookies.html">Cookies и хранилище браузера</a>
     </div>
   </div>
-  <div class="foot-bot">
-    <a href="https://pound-4-padel.ru/privacy.html">Политика конфиденциальности · черновик</a>
-    <a href="#top" class="to-top">Наверх</a>
-    <a href="https://pound-4-padel.ru/cookies.html">Cookies и хранилище браузера</a>
+  <div class="ftr-bottom">
+    <span>© POUND4PADEL, 2026 · Махачкала, ежедневно 07:00-01:00</span>
+    <a class="to-top" href="#top">Наверх ↑</a>
   </div>
 </footer>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-<!-- Мяч, табло, курсор: слой подачи -->
-<div class="ball-shadow" aria-hidden="true"></div>
-<div class="ball-ghosts" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="ball" id="ball" aria-hidden="true">
-  <div class="ball-sq"><div class="ball-seam"></div></div>
-</div>
-<div class="hud" aria-hidden="true">
-  <div class="hud-row"><span class="mono">СЧЁТ</span><span class="mono hud-hit">УДАР <b>00</b></span></div>
-  <div class="hud-score"><span class="hud-roll"><span>0</span></span></div>
-  <div class="hud-row"><span class="mono">КОРТ 01</span><span class="mono">P4P</span></div>
-</div>
-<svg class="proxy" aria-hidden="true" width="0" height="0"><path id="proxyHero" d="M0,0"/><path id="proxyInv" d="M0,0"/></svg>
-
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/SplitText.min.js"></script>
-<script src="assets/vendor/MotionPathPlugin.min.js"></script>
-<script src="assets/vendor/DrawSVGPlugin.min.js"></script>
-<script src="assets/vendor/MorphSVGPlugin.min.js"></script>
-<script src="assets/vendor/Flip.min.js"></script>
-<script src="assets/vendor/CustomEase.min.js"></script>
-<script src="assets/vendor/Physics2DPlugin.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
-<script src="js/glyphs.js"></script>
-<script src="js/main.js"></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
