@@ -338,6 +338,33 @@ ul, ol { list-style: none; }
   padding: 12px 18px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px/1 var(--f-body); transition: opacity .25s, transform .3s var(--ease); }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- окно «Написать в клуб»: MAX, Telegram, звонок ---------- */
+.ask { width: min(460px, calc(100vw - 24px)); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--ink);
+  box-shadow: 0 30px 80px rgba(11, 22, 48, .28); }
+.ask::backdrop { background: rgba(11, 22, 48, .55); }
+.ask[open] { animation: ask-in .28s var(--ease) both; }
+@keyframes ask-in { from { opacity: 0; transform: translateY(14px); } }
+.ask-in { position: relative; padding: 28px 26px 26px; }
+.ask-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--paper); cursor: pointer; }
+.ask-x i, .ask-x i::after { position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; margin: -1px 0 0 -8px; background: var(--ink); transform: rotate(45deg); }
+.ask-x i::after { content: ""; left: 0; top: 0; margin: 0; transform: rotate(90deg); }
+.ask-x:hover { background: var(--lime); }
+.ask-t { margin: 0 56px 8px 0; font: 600 30px/1 var(--f-head); text-transform: uppercase; }
+.ask-d { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: rgba(11, 22, 48, .68); }
+.ask-m { margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: var(--paper); font-size: 15px; line-height: 1.45; }
+.ask-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ask-b .pill { justify-content: center; min-height: 52px; }
+.ask-b .pill:last-child { grid-column: 1 / -1; }
+.ask-b .pill--lime:hover { background: var(--ink); color: #fff; }
+.ask-b .pill--wa:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (max-width: 759px) {
+  .ask { width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; }
+  .ask[open] { animation-name: ask-up; }
+  @keyframes ask-up { from { transform: translateY(40px); opacity: 0; } }
+  .ask-in { padding: 24px max(18px, var(--sa-r, 0px)) calc(20px + var(--sa-b, 0px)) max(18px, var(--sa-l, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .ask[open] { animation: none; } }
+
 /* ---------- адаптив ---------- */
 @media (max-width: 1180px) {
   .menu-btn { display: inline-flex; }
@@ -462,7 +489,7 @@ ul, ol { list-style: none; }
   .tlink { position: relative; }
   .tlink::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
   .c-v a { display: inline-block; padding: 10px 0; margin: -10px 0; }
-  .c-acts:has(button) { display: grid; grid-template-columns: 1fr 1fr; } .c-acts .c-btn { justify-content: center; } .c-acts:has(button) .c-btn:last-child { grid-column: 1 / -1; }
+  .c-acts:has(button) { display: grid; grid-template-columns: 1fr 1fr; } .c-acts .c-btn { justify-content: center; } .c-acts:has(button) .c-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .sw { min-height: 44px; }
 
   .ftr-in { gap: 26px 16px; } .ftr-logo { display: inline-flex; padding: 7px 0; justify-self: start; }

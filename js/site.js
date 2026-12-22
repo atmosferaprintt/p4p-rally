@@ -86,6 +86,43 @@
     }
   }));
 
+  /* ---------- написать в клуб: MAX, Telegram, звонок ----------
+     Кнопка с data-ask открывает окно выбора; при выборе мессенджера
+     готовый текст вопроса копируется, его остаётся вставить в чат.
+     Без скриптов ссылка ведёт прямо в MAX. */
+  const asks = $$('a[data-ask]');
+  if (asks.length && window.HTMLDialogElement) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'ask';
+    dlg.setAttribute('aria-labelledby', 'ask-t');
+    dlg.innerHTML = `<div class="ask-in">
+      <button class="ask-x" type="button" aria-label="Закрыть"><i aria-hidden="true"></i></button>
+      <p class="ask-t" id="ask-t">Написать в клуб</p>
+      <p class="ask-d">Текст вопроса скопируется, останется вставить его в чат.</p>
+      <p class="ask-m"></p>
+      <div class="ask-b">
+        <a class="pill pill--lime" href="https://max.ru/+79628988884" target="_blank" rel="noopener" data-go>MAX <i class="arr" aria-hidden="true">↗</i></a>
+        <a class="pill pill--wa" href="https://t.me/+79628988884" target="_blank" rel="noopener" data-go>Telegram <i class="arr" aria-hidden="true">↗</i></a>
+        <a class="pill pill--dark" href="tel:+79628988884">Позвонить</a>
+      </div>
+    </div>`;
+    document.body.append(dlg);
+    const msg = $('.ask-m', dlg);
+    const shut = () => { if (dlg.open) dlg.close(); };
+    asks.forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      msg.textContent = a.dataset.ask;
+      dlg.showModal();
+    }));
+    $('.ask-x', dlg).addEventListener('click', shut);
+    dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
+    $$('[data-go]', dlg).forEach(g => g.addEventListener('click', () => {
+      const t = msg.textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => say('Текст скопирован, вставьте его в чат'), () => {});
+      setTimeout(shut, 60);
+    }));
+  }
+
   /* ---------- форма клуба: бежевая / синяя ---------- */
   $$('.sw[data-kit]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.kit;
